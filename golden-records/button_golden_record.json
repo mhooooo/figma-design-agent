@@ -1,0 +1,194 @@
+{
+  "knowledgeBase": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-11-12T06:00:00Z",
+    "source": {
+      "figmaFileId": "O9dL51Ri3LD8yURGPvtiuy",
+      "figmaFileName": "Material 3 Design Kit (Community)",
+      "figmaVersion": "2285238729357478546"
+    }
+  },
+  "component": {
+    "name": "Button",
+    "category": "Actions",
+    "designSystem": "Material Design 3",
+    "status": "stable",
+    "description": "Buttons help people initiate actions, from sending an email, to sharing a document, to liking a post.",
+
+    "specifications": {
+      "dimensions": {
+        "default": {
+          "height": "40px",
+          "minWidth": "64px",
+          "padding": "0 24px"
+        }
+      },
+      "shape": {
+        "cornerRadius": "20px",
+        "type": "rounded"
+      },
+      "typography": {
+        "fontFamily": "Roboto",
+        "fontSize": "14px",
+        "fontWeight": 500,
+        "letterSpacing": "0.1px",
+        "lineHeight": "20px",
+        "textTransform": "none"
+      },
+      "spacing": {
+        "horizontal": "24px",
+        "vertical": "10px",
+        "iconGap": "8px"
+      }
+    },
+
+    "variants": [
+      {
+        "name": "Filled",
+        "type": "elevated",
+        "description": "High emphasis button with filled background",
+        "defaultState": true
+      },
+      {
+        "name": "Outlined",
+        "type": "bordered",
+        "description": "Medium emphasis button with border"
+      },
+      {
+        "name": "Text",
+        "type": "minimal",
+        "description": "Low emphasis button with no background or border"
+      },
+      {
+        "name": "Elevated",
+        "type": "elevated",
+        "description": "Filled button with elevation shadow"
+      },
+      {
+        "name": "Tonal",
+        "type": "filled",
+        "description": "Filled button with secondary container color"
+      }
+    ],
+
+    "designTokens": {
+      "colors": {
+        "filled": {
+          "background": {
+            "token": "M3/sys/light/primary",
+            "value": { "r": 0.40, "g": 0.31, "b": 0.64, "a": 1.0 },
+            "hex": "#6750A4"
+          },
+          "text": {
+            "token": "M3/sys/light/on-primary",
+            "value": { "r": 1.0, "g": 1.0, "b": 1.0, "a": 1.0 },
+            "hex": "#FFFFFF"
+          }
+        },
+        "outlined": {
+          "border": {
+            "token": "M3/sys/light/outline",
+            "value": { "r": 0.46, "g": 0.44, "b": 0.50, "a": 1.0 },
+            "hex": "#757075"
+          },
+          "text": {
+            "token": "M3/sys/light/primary",
+            "value": { "r": 0.40, "g": 0.31, "b": 0.64, "a": 1.0 },
+            "hex": "#6750A4"
+          }
+        },
+        "text": {
+          "text": {
+            "token": "M3/sys/light/primary",
+            "value": { "r": 0.40, "g": 0.31, "b": 0.64, "a": 1.0 },
+            "hex": "#6750A4"
+          }
+        }
+      },
+      "elevation": {
+        "elevated": {
+          "token": "M3/Elevation Light/1",
+          "value": "0px 1px 2px rgba(0, 0, 0, 0.3), 0px 1px 3px rgba(0, 0, 0, 0.15)"
+        }
+      }
+    },
+
+    "accessibility": {
+      "role": "button",
+      "ariaLabel": "Descriptive button label",
+      "keyboardNavigation": {
+        "focusable": true,
+        "enterKey": true,
+        "spaceKey": true
+      },
+      "screenReaderSupport": {
+        "announceState": true,
+        "announceDisabled": true
+      },
+      "contrastRequirements": {
+        "minimum": "4.5:1",
+        "standard": "WCAG AA"
+      }
+    },
+
+    "platformImplementations": {
+      "web": {
+        "element": "button",
+        "classes": ["mdc-button", "m3-button"],
+        "template": "<button className='{{styles}} mdc-button m3-button' type='{{type}}' disabled={{disabled}}>\n  {{icon && <span className='mdc-button__icon'>{{icon}}</span>}}\n  <span className='mdc-button__label'>{{label}}</span>\n</button>"
+      },
+      "react": {
+        "component": "Button",
+        "package": "@mui/material",
+        "template": "<Button \n  variant='{{variant}}' \n  className='{{styles}}' \n  disabled={{disabled}}\n  startIcon={{icon}}\n>\n  {{label}}\n</Button>"
+      },
+      "android": {
+        "component": "Button",
+        "package": "androidx.compose.material3",
+        "template": "Button(\n  onClick = { {{onClick}} },\n  modifier = Modifier{{modifier}},\n  enabled = {{enabled}}\n) {\n  {{icon && Icon(icon, contentDescription = null)}}\n  Text(\"{{label}}\")\n}"
+      },
+      "flutter": {
+        "component": "ElevatedButton / OutlinedButton / TextButton",
+        "package": "material",
+        "template": "ElevatedButton(\n  onPressed: {{onPressed}},\n  child: Text('{{label}}'),\n)"
+      },
+      "vue": {
+        "component": "v-btn",
+        "package": "vuetify",
+        "template": "<v-btn \n  :variant='{{variant}}' \n  :disabled='{{disabled}}'\n  :prepend-icon='{{icon}}'\n>\n  {{label}}\n</v-btn>"
+      }
+    },
+
+    "usageGuidelines": {
+      "when": [
+        "The action is important and primary to the screen",
+        "Users need a clear call-to-action",
+        "Triggering high-emphasis actions like 'Submit', 'Save', or 'Continue'"
+      ],
+      "whenNot": [
+        "For navigation between views (use links instead)",
+        "For low-priority optional actions (consider text buttons)",
+        "When too many buttons would clutter the interface"
+      ],
+      "bestPractices": [
+        "Use filled buttons for primary actions",
+        "Use outlined or text buttons for secondary actions",
+        "Keep button labels short and action-oriented",
+        "Ensure adequate spacing between multiple buttons",
+        "Provide clear visual feedback on hover and press states"
+      ]
+    },
+
+    "relatedComponents": [
+      "IconButton",
+      "FAB",
+      "SegmentedButton",
+      "ToggleButton"
+    ],
+
+    "references": {
+      "materialDesign": "https://m3.material.io/components/buttons",
+      "figma": "https://www.figma.com/file/O9dL51Ri3LD8yURGPvtiuy"
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Component Golden Record Schema",
+  "description": "Schema for design system component knowledge base entries",
+  "type": "object",
+  "required": ["knowledgeBase", "component"],
+  "properties": {
+    "knowledgeBase": {
+      "type": "object",
+      "required": ["version", "lastUpdated", "source"],
+      "properties": {
+        "version": {
+          "type": "string",
+          "description": "Semantic version of the knowledge base schema"
+        },
+        "lastUpdated": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "figmaFileId": { "type": "string" },
+            "figmaFileName": { "type": "string" },
+            "figmaVersion": { "type": "string" }
+          }
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "required": ["name", "category", "designSystem", "status", "description"],
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "designSystem": { "type": "string" },
+        "figmaId": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "review", "stable", "deprecated"]
+        },
+        "description": { "type": "string" },
+        "specifications": {
+          "type": "object",
+          "properties": {
+            "dimensions": { "type": "object" },
+            "shape": { "type": "object" },
+            "spacing": { "type": "object" },
+            "typography": { "type": "object" }
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "type", "description"],
+            "properties": {
+              "name": { "type": "string" },
+              "type": { "type": "string" },
+              "description": { "type": "string" },
+              "figmaId": { "type": "string" },
+              "defaultState": { "type": "boolean" }
+            }
+          }
+        },
+        "designTokens": {
+          "type": "object",
+          "properties": {
+            "colors": { "type": "object" },
+            "typography": { "type": "object" },
+            "spacing": { "type": "object" },
+            "elevation": { "type": "object" }
+          }
+        },
+        "accessibility": {
+          "type": "object",
+          "properties": {
+            "role": { "type": "string" },
+            "ariaLabel": { "type": "string" },
+            "keyboardNavigation": { "type": "object" },
+            "screenReaderSupport": { "type": "object" },
+            "contrastRequirements": { "type": "object" }
+          }
+        },
+        "platformImplementations": {
+          "type": "object",
+          "description": "Platform-specific implementation details",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "component": {
+                "type": "string",
+                "description": "Component name"
+              },
+              "package": {
+                "type": "string",
+                "description": "Package or import path"
+              },
+              "element": {
+                "type": "string",
+                "description": "Base HTML element"
+              },
+              "classes": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "CSS classes"
+              },
+              "template": {
+                "type": "string",
+                "description": "Code template with {{placeholders}} for dynamic values"
+              }
+            }
+          }
+        },
+        "usageGuidelines": {
+          "type": "object",
+          "properties": {
+            "when": { "type": "array", "items": { "type": "string" } },
+            "whenNot": { "type": "array", "items": { "type": "string" } },
+            "bestPractices": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "relatedComponents": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "references": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "knowledgeBase": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-11-12T00:00:00Z",
+    "source": {
+      "figmaFileId": "O9dL51Ri3LD8yURGPvtiuy",
+      "figmaFileName": "Material 3 Design Kit (Community)",
+      "figmaVersion": "2285238729357478546"
+    }
+  },
+  "component": {
+    "name": "Avatar",
+    "category": "User Representation",
+    "designSystem": "Material Design 3",
+    "figmaId": "50731:13713",
+    "status": "stable",
+    "description": "Avatars represent users or entities in the interface. They can display images, monograms, or status indicators.",
+    
+    "specifications": {
+      "dimensions": {
+        "default": {
+          "width": "40px",
+          "height": "40px",
+          "aspectRatio": "1:1"
+        }
+      },
+      "shape": {
+        "cornerRadius": "100px",
+        "type": "circle"
+      },
+      "clipsContent": true
+    },
+    
+    "variants": [
+      {
+        "name": "Avatar",
+        "type": "image",
+        "description": "Displays user profile image",
+        "figmaId": "50731:13713",
+        "defaultState": true
+      },
+      {
+        "name": "Monogram",
+        "type": "text",
+        "description": "Displays user initials when no image is available",
+        "figmaId": "50731:13717"
+      },
+      {
+        "name": "Check",
+        "type": "status",
+        "description": "Displays checkmark or status indicator",
+        "figmaId": "50731:13723"
+      }
+    ],
+    
+    "designTokens": {
+      "colors": {
+        "background": {
+          "token": "M3/sys/light/primary-container",
+          "figmaStyleId": "53699:35830",
+          "value": {
+            "r": 0.918,
+            "g": 0.867,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "hex": "#EADDFf"
+        }
+      }
+    },
+    
+    "accessibility": {
+      "role": "img",
+      "ariaLabel": "User avatar",
+      "altTextRequired": true,
+      "contrastRequirements": {
+        "minimum": "3:1",
+        "standard": "WCAG AA"
+      }
+    },
+    
+    "assets": {
+      "3dAvatars": {
+        "count": 30,
+        "figmaIds": ["52767:23942", "52767:23931", "52767:23940"],
+        "description": "Pre-designed 3D avatar illustrations"
+      }
+    },
+    
+    "platformImplementations": {
+      "web": {
+        "element": "div",
+        "classes": ["mdc-avatar", "m3-avatar"],
+        "template": "<div className='{{styles}} mdc-avatar m3-avatar' role='img' aria-label='{{ariaLabel}}'>\n  <img src='{{src}}' alt='{{alt}}' />\n</div>"
+      },
+      "react": {
+        "component": "Avatar",
+        "package": "@mui/material",
+        "template": "<Avatar className='{{styles}}' src='{{src}}' alt='{{alt}}' sx={{ width: 40, height: 40 }} />"
+      },
+      "android": {
+        "component": "Avatar",
+        "package": "androidx.compose.material3",
+        "template": "Avatar(\n  modifier = Modifier.size(40.dp),\n  contentDescription = \"{{contentDescription}}\"\n) {\n  AsyncImage(model = \"{{imageUrl}}\", contentDescription = null)\n}"
+      },
+      "flutter": {
+        "component": "CircleAvatar",
+        "package": "material",
+        "template": "CircleAvatar(\n  radius: 20,\n  backgroundImage: NetworkImage('{{imageUrl}}'),\n  child: {{fallbackChild}},\n)"
+      },
+      "vue": {
+        "component": "v-avatar",
+        "package": "vuetify",
+        "template": "<v-avatar :class='{{styles}}' size='40'>\n  <v-img :src='{{src}}' :alt='{{alt}}' />\n</v-avatar>"
+      }
+    },
+    
+    "usageGuidelines": {
+      "when": [
+        "Representing a user in navigation or profile sections",
+        "Displaying multiple users in a list or grid",
+        "Showing user presence in chat or collaboration features"
+      ],
+      "whenNot": [
+        "For decorative purposes unrelated to user identity",
+        "When the user identity is not relevant to the context"
+      ],
+      "bestPractices": [
+        "Use high-quality, clear images that are recognizable at small sizes",
+        "Fall back to monogram (initials) when image is unavailable",
+        "Maintain consistent sizing within the same context",
+        "Ensure adequate contrast for accessibility"
+      ]
+    },
+    
+    "relatedComponents": [
+      "Badge",
+      "Chip",
+      "List Item"
+    ],
+    
+    "references": {
+      "materialDesign": "https://m3.material.io/components/avatar",
+      "figma": "https://www.figma.com/file/O9dL51Ri3LD8yURGPvtiuy"
+    }
+  }
+}

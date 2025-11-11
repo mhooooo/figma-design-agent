@@ -1,0 +1,275 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-11-12T06:00:00Z",
+    "component_count": 4
+  },
+  "vocabulary": ["Avatar", "Button", "Chip", "Card"],
+  "components": {
+    "Avatar": {
+      "name": "Avatar",
+      "category": "User Representation",
+      "description": "Avatars represent users or entities in the interface. They can display images, monograms, or status indicators.",
+      "specifications": {
+        "dimensions": {
+          "default": {
+            "width": "40px",
+            "height": "40px",
+            "aspectRatio": "1:1"
+          }
+        },
+        "shape": {
+          "cornerRadius": "100px",
+          "type": "circle"
+        }
+      },
+      "variants": [
+        {
+          "name": "Avatar",
+          "type": "image",
+          "description": "Displays user profile image",
+          "defaultState": true
+        },
+        {
+          "name": "Monogram",
+          "type": "text",
+          "description": "Displays user initials when no image is available"
+        }
+      ],
+      "design_tokens": {
+        "background": "M3/sys/light/primary-container"
+      },
+      "platform_implementations": {
+        "web": {
+          "element": "div",
+          "classes": ["mdc-avatar", "m3-avatar"],
+          "template": "<div className='{{styles}} mdc-avatar m3-avatar' role='img' aria-label='{{ariaLabel}}'>\n  <img src='{{src}}' alt='{{alt}}' />\n</div>"
+        },
+        "react": {
+          "component": "Avatar",
+          "package": "@mui/material",
+          "template": "<Avatar className='{{styles}}' src='{{src}}' alt='{{alt}}' sx={{ width: 40, height: 40 }} />"
+        },
+        "android": {
+          "component": "Avatar",
+          "package": "androidx.compose.material3",
+          "template": "Avatar(\n  modifier = Modifier.size(40.dp),\n  contentDescription = \"{{contentDescription}}\"\n) {\n  AsyncImage(model = \"{{imageUrl}}\", contentDescription = null)\n}"
+        },
+        "flutter": {
+          "component": "CircleAvatar",
+          "package": "material",
+          "template": "CircleAvatar(\n  radius: 20,\n  backgroundImage: NetworkImage('{{imageUrl}}'),\n  child: {{fallbackChild}},\n)"
+        },
+        "vue": {
+          "component": "v-avatar",
+          "package": "vuetify",
+          "template": "<v-avatar :class='{{styles}}' size='40'>\n  <v-img :src='{{src}}' :alt='{{alt}}' />\n</v-avatar>"
+        }
+      }
+    },
+    "Button": {
+      "name": "Button",
+      "category": "Actions",
+      "description": "Buttons help people initiate actions, from sending an email, to sharing a document, to liking a post.",
+      "specifications": {
+        "dimensions": {
+          "default": {
+            "height": "40px",
+            "minWidth": "64px",
+            "padding": "0 24px"
+          }
+        },
+        "shape": {
+          "cornerRadius": "20px",
+          "type": "rounded"
+        }
+      },
+      "variants": [
+        {
+          "name": "Filled",
+          "type": "elevated",
+          "description": "High emphasis button with filled background",
+          "defaultState": true
+        },
+        {
+          "name": "Outlined",
+          "type": "bordered",
+          "description": "Medium emphasis button with border"
+        },
+        {
+          "name": "Text",
+          "type": "minimal",
+          "description": "Low emphasis button with no background or border"
+        }
+      ],
+      "design_tokens": {
+        "background": "M3/sys/light/primary",
+        "text": "M3/sys/light/on-primary",
+        "outline": "M3/sys/light/outline"
+      },
+      "platform_implementations": {
+        "web": {
+          "element": "button",
+          "classes": ["mdc-button", "m3-button"],
+          "template": "<button className='{{styles}} mdc-button m3-button' type='{{type}}' disabled={{disabled}}>\n  {{icon && <span className='mdc-button__icon'>{{icon}}</span>}}\n  <span className='mdc-button__label'>{{label}}</span>\n</button>"
+        },
+        "react": {
+          "component": "Button",
+          "package": "@mui/material",
+          "template": "<Button \n  variant='{{variant}}' \n  className='{{styles}}' \n  disabled={{disabled}}\n  startIcon={{icon}}\n>\n  {{label}}\n</Button>"
+        },
+        "android": {
+          "component": "Button",
+          "package": "androidx.compose.material3",
+          "template": "Button(\n  onClick = { {{onClick}} },\n  modifier = Modifier{{modifier}},\n  enabled = {{enabled}}\n) {\n  {{icon && Icon(icon, contentDescription = null)}}\n  Text(\"{{label}}\")\n}"
+        },
+        "flutter": {
+          "component": "ElevatedButton",
+          "package": "material",
+          "template": "ElevatedButton(\n  onPressed: {{onPressed}},\n  child: Text('{{label}}'),\n)"
+        },
+        "vue": {
+          "component": "v-btn",
+          "package": "vuetify",
+          "template": "<v-btn \n  :variant='{{variant}}' \n  :disabled='{{disabled}}'\n  :prepend-icon='{{icon}}'\n>\n  {{label}}\n</v-btn>"
+        }
+      }
+    },
+    "Chip": {
+      "name": "Chip",
+      "category": "Selection & Input",
+      "description": "Chips help people enter information, make selections, filter content, or trigger actions.",
+      "specifications": {
+        "dimensions": {
+          "default": {
+            "height": "32px",
+            "minWidth": "auto",
+            "padding": "0 16px"
+          }
+        },
+        "shape": {
+          "cornerRadius": "8px",
+          "type": "rounded"
+        }
+      },
+      "variants": [
+        {
+          "name": "Filter",
+          "type": "selection",
+          "description": "Chips used to filter content, can be selected/deselected",
+          "defaultState": true
+        },
+        {
+          "name": "Input",
+          "type": "input",
+          "description": "Chips that represent discrete pieces of information entered by users"
+        },
+        {
+          "name": "Suggestion",
+          "type": "action",
+          "description": "Chips that provide dynamic suggestions"
+        }
+      ],
+      "design_tokens": {
+        "background": "M3/sys/light/surface-variant",
+        "text": "M3/sys/light/on-surface-variant",
+        "selectedBackground": "M3/sys/light/secondary-container"
+      },
+      "platform_implementations": {
+        "web": {
+          "element": "div",
+          "classes": ["mdc-chip", "m3-chip"],
+          "template": "<div className='{{styles}} mdc-chip m3-chip' role='button' aria-selected={{selected}}>\n  {{leadingIcon && <span className='mdc-chip__icon mdc-chip__icon--leading'>{{leadingIcon}}</span>}}\n  <span className='mdc-chip__text'>{{label}}</span>\n  {{trailingIcon && <span className='mdc-chip__icon mdc-chip__icon--trailing'>{{trailingIcon}}</span>}}\n</div>"
+        },
+        "react": {
+          "component": "Chip",
+          "package": "@mui/material",
+          "template": "<Chip \n  label='{{label}}' \n  className='{{styles}}'\n  variant='{{variant}}'\n  onDelete={{onDelete}}\n  icon={{icon}}\n  clickable={{clickable}}\n/>"
+        },
+        "android": {
+          "component": "FilterChip",
+          "package": "androidx.compose.material3",
+          "template": "FilterChip(\n  selected = {{selected}},\n  onClick = { {{onClick}} },\n  label = { Text(\"{{label}}\") },\n  leadingIcon = {{icon}}\n)"
+        },
+        "flutter": {
+          "component": "FilterChip",
+          "package": "material",
+          "template": "FilterChip(\n  label: Text('{{label}}'),\n  selected: {{selected}},\n  onSelected: (bool value) { {{onSelected}} },\n)"
+        },
+        "vue": {
+          "component": "v-chip",
+          "package": "vuetify",
+          "template": "<v-chip\n  :closable='{{closable}}'\n  :variant='{{variant}}'\n  :prepend-icon='{{icon}}'\n>\n  {{label}}\n</v-chip>"
+        }
+      }
+    },
+    "Card": {
+      "name": "Card",
+      "category": "Containers",
+      "description": "Cards contain content and actions about a single subject. They can display a wide variety of content, including text, images, actions, and rich media.",
+      "specifications": {
+        "dimensions": {
+          "default": {
+            "minWidth": "280px",
+            "minHeight": "auto",
+            "padding": "16px"
+          }
+        },
+        "shape": {
+          "cornerRadius": "12px",
+          "type": "rounded"
+        }
+      },
+      "variants": [
+        {
+          "name": "Filled",
+          "type": "filled",
+          "description": "Card with solid background color",
+          "defaultState": true
+        },
+        {
+          "name": "Elevated",
+          "type": "elevated",
+          "description": "Card with elevation shadow"
+        },
+        {
+          "name": "Outlined",
+          "type": "outlined",
+          "description": "Card with border and no fill"
+        }
+      ],
+      "design_tokens": {
+        "background": "M3/sys/light/surface-variant",
+        "elevatedBackground": "M3/sys/light/surface",
+        "border": "M3/sys/light/outline"
+      },
+      "platform_implementations": {
+        "web": {
+          "element": "div",
+          "classes": ["mdc-card", "m3-card"],
+          "template": "<div className='{{styles}} mdc-card m3-card'>\n  {{media && <div className='mdc-card__media'>{{media}}</div>}}\n  <div className='mdc-card__content'>\n    {{title && <h2 className='mdc-card__title'>{{title}}</h2>}}\n    <p className='mdc-card__body'>{{body}}</p>\n  </div>\n  {{actions && <div className='mdc-card__actions'>{{actions}}</div>}}\n</div>"
+        },
+        "react": {
+          "component": "Card",
+          "package": "@mui/material",
+          "template": "<Card variant='{{variant}}' className='{{styles}}'>\n  {{media && <CardMedia component='img' image={{image}} alt={{alt}} />}}\n  <CardContent>\n    {{title && <Typography variant='h5'>{{title}}</Typography>}}\n    <Typography variant='body2'>{{body}}</Typography>\n  </CardContent>\n  {{actions && <CardActions>{{actions}}</CardActions>}}\n</Card>"
+        },
+        "android": {
+          "component": "Card",
+          "package": "androidx.compose.material3",
+          "template": "Card(\n  modifier = Modifier{{modifier}},\n  elevation = CardDefaults.cardElevation(defaultElevation = {{elevation}}.dp)\n) {\n  Column(modifier = Modifier.padding(16.dp)) {\n    {{content}}\n  }\n}"
+        },
+        "flutter": {
+          "component": "Card",
+          "package": "material",
+          "template": "Card(\n  elevation: {{elevation}},\n  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),\n  child: Padding(\n    padding: EdgeInsets.all(16),\n    child: Column(\n      children: [{{content}}],\n    ),\n  ),\n)"
+        },
+        "vue": {
+          "component": "v-card",
+          "package": "vuetify",
+          "template": "<v-card :variant='{{variant}}' :elevation='{{elevation}}'>\n  <v-img v-if='{{image}}' :src='{{image}}' />\n  <v-card-title>{{title}}</v-card-title>\n  <v-card-text>{{body}}</v-card-text>\n  <v-card-actions v-if='{{actions}}'>{{actions}}</v-card-actions>\n</v-card>"
+        }
+      }
+    }
+  }
+}

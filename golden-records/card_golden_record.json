@@ -1,0 +1,200 @@
+{
+  "knowledgeBase": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-11-12T06:00:00Z",
+    "source": {
+      "figmaFileId": "O9dL51Ri3LD8yURGPvtiuy",
+      "figmaFileName": "Material 3 Design Kit (Community)",
+      "figmaVersion": "2285238729357478546"
+    }
+  },
+  "component": {
+    "name": "Card",
+    "category": "Containers",
+    "designSystem": "Material Design 3",
+    "status": "stable",
+    "description": "Cards contain content and actions about a single subject. They can display a wide variety of content, including text, images, actions, and rich media.",
+
+    "specifications": {
+      "dimensions": {
+        "default": {
+          "minWidth": "280px",
+          "minHeight": "auto",
+          "padding": "16px"
+        }
+      },
+      "shape": {
+        "cornerRadius": "12px",
+        "type": "rounded"
+      },
+      "typography": {
+        "title": {
+          "fontFamily": "Roboto",
+          "fontSize": "24px",
+          "fontWeight": 400,
+          "lineHeight": "32px"
+        },
+        "subtitle": {
+          "fontFamily": "Roboto",
+          "fontSize": "14px",
+          "fontWeight": 500,
+          "lineHeight": "20px"
+        },
+        "body": {
+          "fontFamily": "Roboto",
+          "fontSize": "14px",
+          "fontWeight": 400,
+          "lineHeight": "20px"
+        }
+      },
+      "spacing": {
+        "padding": "16px",
+        "contentGap": "16px",
+        "actionGap": "8px"
+      },
+      "elevation": {
+        "default": "0",
+        "elevated": "1"
+      }
+    },
+
+    "variants": [
+      {
+        "name": "Filled",
+        "type": "filled",
+        "description": "Card with solid background color",
+        "defaultState": true
+      },
+      {
+        "name": "Elevated",
+        "type": "elevated",
+        "description": "Card with elevation shadow"
+      },
+      {
+        "name": "Outlined",
+        "type": "outlined",
+        "description": "Card with border and no fill"
+      }
+    ],
+
+    "designTokens": {
+      "colors": {
+        "filled": {
+          "background": {
+            "token": "M3/sys/light/surface-variant",
+            "value": { "r": 0.90, "g": 0.87, "b": 0.93, "a": 1.0 },
+            "hex": "#E6DFE9"
+          },
+          "text": {
+            "token": "M3/sys/light/on-surface-variant",
+            "value": { "r": 0.29, "g": 0.26, "b": 0.31, "a": 1.0 },
+            "hex": "#49454F"
+          }
+        },
+        "elevated": {
+          "background": {
+            "token": "M3/sys/light/surface",
+            "value": { "r": 1.0, "g": 1.0, "b": 1.0, "a": 1.0 },
+            "hex": "#FFFFFF"
+          }
+        },
+        "outlined": {
+          "border": {
+            "token": "M3/sys/light/outline",
+            "value": { "r": 0.46, "g": 0.44, "b": 0.50, "a": 1.0 },
+            "hex": "#757075"
+          },
+          "background": {
+            "token": "M3/sys/light/surface",
+            "value": { "r": 1.0, "g": 1.0, "b": 1.0, "a": 1.0 },
+            "hex": "#FFFFFF"
+          }
+        }
+      },
+      "elevation": {
+        "elevated": {
+          "token": "M3/Elevation Light/1",
+          "value": "0px 1px 2px rgba(0, 0, 0, 0.3), 0px 1px 3px rgba(0, 0, 0, 0.15)"
+        }
+      }
+    },
+
+    "accessibility": {
+      "role": "article",
+      "ariaLabel": "Card containing related content",
+      "keyboardNavigation": {
+        "focusable": false,
+        "interactive": "Actions within card should be focusable"
+      },
+      "screenReaderSupport": {
+        "announceContent": true,
+        "semanticStructure": "Use proper heading hierarchy"
+      },
+      "contrastRequirements": {
+        "minimum": "4.5:1",
+        "standard": "WCAG AA"
+      }
+    },
+
+    "platformImplementations": {
+      "web": {
+        "element": "div",
+        "classes": ["mdc-card", "m3-card"],
+        "template": "<div className='{{styles}} mdc-card m3-card'>\n  {{media && <div className='mdc-card__media'>{{media}}</div>}}\n  <div className='mdc-card__content'>\n    {{title && <h2 className='mdc-card__title'>{{title}}</h2>}}\n    {{subtitle && <h3 className='mdc-card__subtitle'>{{subtitle}}</h3>}}\n    <p className='mdc-card__body'>{{body}}</p>\n  </div>\n  {{actions && <div className='mdc-card__actions'>{{actions}}</div>}}\n</div>"
+      },
+      "react": {
+        "component": "Card",
+        "package": "@mui/material",
+        "template": "<Card variant='{{variant}}' className='{{styles}}'>\n  {{media && <CardMedia component='img' image={{image}} alt={{alt}} />}}\n  <CardContent>\n    {{title && <Typography variant='h5'>{{title}}</Typography>}}\n    {{subtitle && <Typography variant='subtitle1'>{{subtitle}}</Typography>}}\n    <Typography variant='body2'>{{body}}</Typography>\n  </CardContent>\n  {{actions && <CardActions>{{actions}}</CardActions>}}\n</Card>"
+      },
+      "android": {
+        "component": "Card / ElevatedCard / OutlinedCard",
+        "package": "androidx.compose.material3",
+        "template": "Card(\n  modifier = Modifier{{modifier}},\n  elevation = CardDefaults.cardElevation(defaultElevation = {{elevation}}.dp)\n) {\n  Column(modifier = Modifier.padding(16.dp)) {\n    {{content}}\n  }\n}"
+      },
+      "flutter": {
+        "component": "Card",
+        "package": "material",
+        "template": "Card(\n  elevation: {{elevation}},\n  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),\n  child: Padding(\n    padding: EdgeInsets.all(16),\n    child: Column(\n      children: [{{content}}],\n    ),\n  ),\n)"
+      },
+      "vue": {
+        "component": "v-card",
+        "package": "vuetify",
+        "template": "<v-card :variant='{{variant}}' :elevation='{{elevation}}'>\n  <v-img v-if='{{image}}' :src='{{image}}' />\n  <v-card-title>{{title}}</v-card-title>\n  <v-card-subtitle>{{subtitle}}</v-card-subtitle>\n  <v-card-text>{{body}}</v-card-text>\n  <v-card-actions v-if='{{actions}}'>{{actions}}</v-card-actions>\n</v-card>"
+      }
+    },
+
+    "usageGuidelines": {
+      "when": [
+        "Displaying a collection of related content and actions",
+        "Presenting a summary of information that users can act upon",
+        "Creating grid or list layouts of similar items",
+        "Grouping heterogeneous content types together"
+      ],
+      "whenNot": [
+        "For simple text blocks (use text components)",
+        "When content should flow together (use containers)",
+        "For primary navigation (use navigation components)"
+      ],
+      "bestPractices": [
+        "Use filled cards for less visual emphasis",
+        "Use elevated cards to make content stand out",
+        "Keep card content focused on a single subject",
+        "Place primary actions at the bottom of the card",
+        "Use consistent card dimensions within the same layout"
+      ]
+    },
+
+    "relatedComponents": [
+      "List",
+      "Dialog",
+      "BottomSheet",
+      "Container"
+    ],
+
+    "references": {
+      "materialDesign": "https://m3.material.io/components/cards",
+      "figma": "https://www.figma.com/file/O9dL51Ri3LD8yURGPvtiuy"
+    }
+  }
+}
