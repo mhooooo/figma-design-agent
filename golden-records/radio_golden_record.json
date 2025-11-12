@@ -1,0 +1,140 @@
+{
+  "knowledgeBase": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-11-12T06:30:00Z",
+    "source": {
+      "figmaFileId": "O9dL51Ri3LD8yURGPvtiuy",
+      "figmaFileName": "Material 3 Design Kit (Community)",
+      "figmaVersion": "2285238729357478546"
+    }
+  },
+  "component": {
+    "name": "RadioButton",
+    "category": "Selection",
+    "designSystem": "Material Design 3",
+    "status": "stable",
+    "description": "Radio buttons allow users to select one option from a set. Use radio buttons when only one choice is allowed.",
+
+    "specifications": {
+      "dimensions": {
+        "default": {
+          "width": "20px",
+          "height": "20px",
+          "dotSize": "10px"
+        }
+      },
+      "shape": {
+        "type": "circle"
+      }
+    },
+
+    "variants": [
+      {
+        "name": "Default",
+        "type": "standard",
+        "description": "Standard radio button",
+        "defaultState": true
+      }
+    ],
+
+    "designTokens": {
+      "colors": {
+        "selected": {
+          "outer": {
+            "token": "M3/sys/light/primary",
+            "value": { "r": 0.40, "g": 0.31, "b": 0.64, "a": 1.0 },
+            "hex": "#6750A4"
+          },
+          "inner": {
+            "token": "M3/sys/light/primary",
+            "value": { "r": 0.40, "g": 0.31, "b": 0.64, "a": 1.0 },
+            "hex": "#6750A4"
+          }
+        },
+        "unselected": {
+          "border": {
+            "token": "M3/sys/light/on-surface-variant",
+            "value": { "r": 0.29, "g": 0.26, "b": 0.31, "a": 1.0 },
+            "hex": "#49454F"
+          }
+        }
+      }
+    },
+
+    "accessibility": {
+      "role": "radio",
+      "ariaLabel": "Radio button option",
+      "ariaChecked": "true or false",
+      "keyboardNavigation": {
+        "focusable": true,
+        "arrowKeys": true
+      },
+      "screenReaderSupport": {
+        "announceState": true,
+        "announceGroup": true
+      },
+      "contrastRequirements": {
+        "minimum": "3:1",
+        "standard": "WCAG AA"
+      }
+    },
+
+    "platformImplementations": {
+      "web": {
+        "element": "input",
+        "classes": ["mdc-radio", "m3-radio"],
+        "template": "<div className='mdc-radio'>\n  <input type='radio' className='mdc-radio__native-control' name='{{name}}' value='{{value}}' checked={{checked}} />\n  <div className='mdc-radio__background'>\n    <div className='mdc-radio__outer-circle'></div>\n    <div className='mdc-radio__inner-circle'></div>\n  </div>\n</div>"
+      },
+      "react": {
+        "component": "Radio",
+        "package": "@mui/material",
+        "template": "<Radio\n  checked={{checked}}\n  onChange={{onChange}}\n  value='{{value}}'\n  name='{{name}}'\n  inputProps={{ 'aria-label': '{{ariaLabel}}' }}\n/>"
+      },
+      "android": {
+        "component": "RadioButton",
+        "package": "androidx.compose.material3",
+        "template": "RadioButton(\n  selected = {{selected}},\n  onClick = { {{onClick}} }\n)"
+      },
+      "flutter": {
+        "component": "Radio",
+        "package": "material",
+        "template": "Radio(\n  value: {{value}},\n  groupValue: {{groupValue}},\n  onChanged: (value) { {{onChanged}} },\n)"
+      },
+      "vue": {
+        "component": "v-radio",
+        "package": "vuetify",
+        "template": "<v-radio\n  v-model='{{model}}'\n  :value='{{value}}'\n  :label='{{label}}'\n/>"
+      }
+    },
+
+    "usageGuidelines": {
+      "when": [
+        "Users can select only one option from a list",
+        "All available options need to be visible",
+        "Comparing options side by side is helpful"
+      ],
+      "whenNot": [
+        "For multiple selections (use Checkboxes)",
+        "For binary choices (use Switch)",
+        "When there are many options (use Select)"
+      ],
+      "bestPractices": [
+        "Always group radio buttons together",
+        "Provide clear, distinct labels",
+        "Set a default selection when possible",
+        "Use for 2-7 options; consider dropdown for more"
+      ]
+    },
+
+    "relatedComponents": [
+      "Checkbox",
+      "Select",
+      "SegmentedButton"
+    ],
+
+    "references": {
+      "materialDesign": "https://m3.material.io/components/radio-button",
+      "figma": "https://www.figma.com/file/O9dL51Ri3LD8yURGPvtiuy"
+    }
+  }
+}

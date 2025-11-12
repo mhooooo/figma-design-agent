@@ -1,0 +1,143 @@
+{
+  "knowledgeBase": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-11-12T06:30:00Z",
+    "source": {
+      "figmaFileId": "O9dL51Ri3LD8yURGPvtiuy",
+      "figmaFileName": "Material 3 Design Kit (Community)",
+      "figmaVersion": "2285238729357478546"
+    }
+  },
+  "component": {
+    "name": "Badge",
+    "category": "Status",
+    "designSystem": "Material Design 3",
+    "status": "stable",
+    "description": "Badges display a small count or status descriptor on another element, such as an icon or navigation item.",
+
+    "specifications": {
+      "dimensions": {
+        "small": {
+          "width": "6px",
+          "height": "6px"
+        },
+        "default": {
+          "minWidth": "16px",
+          "height": "16px",
+          "padding": "0 4px"
+        }
+      },
+      "shape": {
+        "cornerRadius": "8px",
+        "type": "pill"
+      },
+      "typography": {
+        "fontFamily": "Roboto",
+        "fontSize": "11px",
+        "fontWeight": 500,
+        "lineHeight": "16px"
+      }
+    },
+
+    "variants": [
+      {
+        "name": "Dot",
+        "type": "dot",
+        "description": "Small dot indicator without count",
+        "defaultState": false
+      },
+      {
+        "name": "Count",
+        "type": "count",
+        "description": "Badge with numerical count",
+        "defaultState": true
+      }
+    ],
+
+    "designTokens": {
+      "colors": {
+        "background": {
+          "token": "M3/sys/light/error",
+          "value": { "r": 0.73, "g": 0.11, "b": 0.11, "a": 1.0 },
+          "hex": "#BA1A1A"
+        },
+        "text": {
+          "token": "M3/sys/light/on-error",
+          "value": { "r": 1.0, "g": 1.0, "b": 1.0, "a": 1.0 },
+          "hex": "#FFFFFF"
+        }
+      }
+    },
+
+    "accessibility": {
+      "role": "status",
+      "ariaLabel": "Notification count",
+      "screenReaderSupport": {
+        "announceCount": true,
+        "liveRegion": true
+      },
+      "contrastRequirements": {
+        "minimum": "4.5:1",
+        "standard": "WCAG AA"
+      }
+    },
+
+    "platformImplementations": {
+      "web": {
+        "element": "span",
+        "classes": ["mdc-badge", "m3-badge"],
+        "template": "<div className='mdc-badge-container'>\n  {{anchor}}\n  <span className='mdc-badge {{variant}}' aria-label='{{ariaLabel}}'>\n    {{content}}\n  </span>\n</div>"
+      },
+      "react": {
+        "component": "Badge",
+        "package": "@mui/material",
+        "template": "<Badge\n  badgeContent={{badgeContent}}\n  color='{{color}}'\n  variant='{{variant}}'\n>\n  {{children}}\n</Badge>"
+      },
+      "android": {
+        "component": "Badge / BadgedBox",
+        "package": "androidx.compose.material3",
+        "template": "BadgedBox(\n  badge = {\n    Badge { Text(\"{{count}}\") }\n  }\n) {\n  {{content}}\n}"
+      },
+      "flutter": {
+        "component": "Badge",
+        "package": "material",
+        "template": "Badge(\n  label: Text('{{count}}'),\n  child: {{child}},\n)"
+      },
+      "vue": {
+        "component": "v-badge",
+        "package": "vuetify",
+        "template": "<v-badge\n  :content='{{content}}'\n  :color='{{color}}'\n  :dot='{{dot}}'\n>\n  {{children}}\n</v-badge>"
+      }
+    },
+
+    "usageGuidelines": {
+      "when": [
+        "Showing notification counts",
+        "Indicating status or presence",
+        "Drawing attention to new or updated items"
+      ],
+      "whenNot": [
+        "For large numbers (truncate or use '99+')",
+        "As decorative elements",
+        "When the information isn't actionable"
+      ],
+      "bestPractices": [
+        "Keep counts short (use 99+ for large numbers)",
+        "Use dot badges for simple presence indicators",
+        "Ensure badges don't obscure important content",
+        "Update badge counts in real-time when possible"
+      ]
+    },
+
+    "relatedComponents": [
+      "Icon",
+      "Avatar",
+      "NavigationBar"
+    ],
+
+    "references": {
+      "materialDesign": "https://m3.material.io/components/badges",
+      "figma": "https://www.figma.com/file/O9dL51Ri3LD8yURGPvtiuy"
+    }
+  }
+}

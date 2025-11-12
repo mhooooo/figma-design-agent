@@ -1,0 +1,183 @@
+{
+  "knowledgeBase": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-11-12T06:30:00Z",
+    "source": {
+      "figmaFileId": "O9dL51Ri3LD8yURGPvtiuy",
+      "figmaFileName": "Material 3 Design Kit (Community)",
+      "figmaVersion": "2285238729357478546"
+    }
+  },
+  "component": {
+    "name": "TextField",
+    "category": "Input",
+    "designSystem": "Material Design 3",
+    "status": "stable",
+    "description": "Text fields let users enter and edit text. They typically appear in forms and dialogs.",
+
+    "specifications": {
+      "dimensions": {
+        "default": {
+          "height": "56px",
+          "minWidth": "200px",
+          "padding": "16px"
+        }
+      },
+      "shape": {
+        "cornerRadius": "4px",
+        "type": "rounded"
+      },
+      "typography": {
+        "input": {
+          "fontFamily": "Roboto",
+          "fontSize": "16px",
+          "fontWeight": 400,
+          "lineHeight": "24px"
+        },
+        "label": {
+          "fontFamily": "Roboto",
+          "fontSize": "12px",
+          "fontWeight": 400,
+          "lineHeight": "16px"
+        },
+        "helper": {
+          "fontFamily": "Roboto",
+          "fontSize": "12px",
+          "fontWeight": 400,
+          "lineHeight": "16px"
+        }
+      },
+      "spacing": {
+        "padding": "16px",
+        "labelGap": "4px"
+      }
+    },
+
+    "variants": [
+      {
+        "name": "Filled",
+        "type": "filled",
+        "description": "Text field with filled background",
+        "defaultState": true
+      },
+      {
+        "name": "Outlined",
+        "type": "outlined",
+        "description": "Text field with border outline"
+      }
+    ],
+
+    "designTokens": {
+      "colors": {
+        "filled": {
+          "background": {
+            "token": "M3/sys/light/surface-variant",
+            "value": { "r": 0.90, "g": 0.87, "b": 0.93, "a": 1.0 },
+            "hex": "#E6DFE9"
+          },
+          "text": {
+            "token": "M3/sys/light/on-surface",
+            "value": { "r": 0.11, "g": 0.11, "b": 0.13, "a": 1.0 },
+            "hex": "#1C1B1F"
+          },
+          "label": {
+            "token": "M3/sys/light/on-surface-variant",
+            "value": { "r": 0.29, "g": 0.26, "b": 0.31, "a": 1.0 },
+            "hex": "#49454F"
+          }
+        },
+        "outlined": {
+          "border": {
+            "token": "M3/sys/light/outline",
+            "value": { "r": 0.46, "g": 0.44, "b": 0.50, "a": 1.0 },
+            "hex": "#757075"
+          }
+        },
+        "focus": {
+          "border": {
+            "token": "M3/sys/light/primary",
+            "value": { "r": 0.40, "g": 0.31, "b": 0.64, "a": 1.0 },
+            "hex": "#6750A4"
+          }
+        }
+      }
+    },
+
+    "accessibility": {
+      "role": "textbox",
+      "ariaLabel": "Input field label",
+      "keyboardNavigation": {
+        "focusable": true,
+        "tabIndex": 0
+      },
+      "screenReaderSupport": {
+        "announceLabel": true,
+        "announceError": true,
+        "announceHelper": true
+      },
+      "contrastRequirements": {
+        "minimum": "4.5:1",
+        "standard": "WCAG AA"
+      }
+    },
+
+    "platformImplementations": {
+      "web": {
+        "element": "input",
+        "classes": ["mdc-text-field", "m3-text-field"],
+        "template": "<div className='mdc-text-field {{variant}}'>\n  <input type='{{type}}' className='mdc-text-field__input' id='{{id}}' placeholder='{{placeholder}}' />\n  <label className='mdc-text-field__label' for='{{id}}'>{{label}}</label>\n  {{helperText && <div className='mdc-text-field-helper-text'>{{helperText}}</div>}}\n</div>"
+      },
+      "react": {
+        "component": "TextField",
+        "package": "@mui/material",
+        "template": "<TextField\n  variant='{{variant}}'\n  label='{{label}}'\n  placeholder='{{placeholder}}'\n  helperText='{{helperText}}'\n  error={{error}}\n  fullWidth={{fullWidth}}\n/>"
+      },
+      "android": {
+        "component": "TextField / OutlinedTextField",
+        "package": "androidx.compose.material3",
+        "template": "TextField(\n  value = {{value}},\n  onValueChange = { {{onValueChange}} },\n  label = { Text(\"{{label}}\") },\n  placeholder = { Text(\"{{placeholder}}\") },\n  supportingText = { Text(\"{{helperText}}\") },\n  isError = {{isError}}\n)"
+      },
+      "flutter": {
+        "component": "TextField",
+        "package": "material",
+        "template": "TextField(\n  decoration: InputDecoration(\n    labelText: '{{label}}',\n    hintText: '{{placeholder}}',\n    helperText: '{{helperText}}',\n    border: OutlineInputBorder(),\n  ),\n  onChanged: (value) { {{onChanged}} },\n)"
+      },
+      "vue": {
+        "component": "v-text-field",
+        "package": "vuetify",
+        "template": "<v-text-field\n  v-model='{{model}}'\n  :label='{{label}}'\n  :placeholder='{{placeholder}}'\n  :hint='{{helperText}}'\n  :variant='{{variant}}'\n  :error='{{error}}'\n/>"
+      }
+    },
+
+    "usageGuidelines": {
+      "when": [
+        "Users need to enter text information",
+        "Building forms or search interfaces",
+        "Collecting user input data"
+      ],
+      "whenNot": [
+        "For selecting from predefined options (use Select instead)",
+        "For yes/no choices (use Switch or Checkbox)"
+      ],
+      "bestPractices": [
+        "Always provide clear labels",
+        "Use helper text for additional context",
+        "Show error states with helpful messages",
+        "Use appropriate input types (email, password, etc.)",
+        "Implement proper validation"
+      ]
+    },
+
+    "relatedComponents": [
+      "Select",
+      "Autocomplete",
+      "TextArea",
+      "SearchBar"
+    ],
+
+    "references": {
+      "materialDesign": "https://m3.material.io/components/text-fields",
+      "figma": "https://www.figma.com/file/O9dL51Ri3LD8yURGPvtiuy"
+    }
+  }
+}

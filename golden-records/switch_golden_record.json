@@ -1,0 +1,145 @@
+{
+  "knowledgeBase": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-11-12T06:30:00Z",
+    "source": {
+      "figmaFileId": "O9dL51Ri3LD8yURGPvtiuy",
+      "figmaFileName": "Material 3 Design Kit (Community)",
+      "figmaVersion": "2285238729357478546"
+    }
+  },
+  "component": {
+    "name": "Switch",
+    "category": "Selection",
+    "designSystem": "Material Design 3",
+    "status": "stable",
+    "description": "Switches toggle the state of a single item on or off.",
+
+    "specifications": {
+      "dimensions": {
+        "default": {
+          "width": "52px",
+          "height": "32px",
+          "thumbSize": "16px"
+        }
+      },
+      "shape": {
+        "trackRadius": "16px",
+        "thumbRadius": "8px",
+        "type": "rounded"
+      }
+    },
+
+    "variants": [
+      {
+        "name": "Default",
+        "type": "standard",
+        "description": "Standard switch toggle",
+        "defaultState": true
+      }
+    ],
+
+    "designTokens": {
+      "colors": {
+        "on": {
+          "track": {
+            "token": "M3/sys/light/primary",
+            "value": { "r": 0.40, "g": 0.31, "b": 0.64, "a": 1.0 },
+            "hex": "#6750A4"
+          },
+          "thumb": {
+            "token": "M3/sys/light/on-primary",
+            "value": { "r": 1.0, "g": 1.0, "b": 1.0, "a": 1.0 },
+            "hex": "#FFFFFF"
+          }
+        },
+        "off": {
+          "track": {
+            "token": "M3/sys/light/surface-variant",
+            "value": { "r": 0.90, "g": 0.87, "b": 0.93, "a": 1.0 },
+            "hex": "#E6DFE9"
+          },
+          "thumb": {
+            "token": "M3/sys/light/outline",
+            "value": { "r": 0.46, "g": 0.44, "b": 0.50, "a": 1.0 },
+            "hex": "#757075"
+          }
+        }
+      }
+    },
+
+    "accessibility": {
+      "role": "switch",
+      "ariaLabel": "Toggle switch",
+      "ariaChecked": "true or false",
+      "keyboardNavigation": {
+        "focusable": true,
+        "spaceKey": true
+      },
+      "screenReaderSupport": {
+        "announceState": true
+      },
+      "contrastRequirements": {
+        "minimum": "3:1",
+        "standard": "WCAG AA"
+      }
+    },
+
+    "platformImplementations": {
+      "web": {
+        "element": "input",
+        "classes": ["mdc-switch", "m3-switch"],
+        "template": "<div className='mdc-switch'>\n  <input type='checkbox' className='mdc-switch__native-control' role='switch' checked={{checked}} />\n  <div className='mdc-switch__track'></div>\n  <div className='mdc-switch__thumb'></div>\n</div>"
+      },
+      "react": {
+        "component": "Switch",
+        "package": "@mui/material",
+        "template": "<Switch\n  checked={{checked}}\n  onChange={{onChange}}\n  inputProps={{ 'aria-label': '{{ariaLabel}}' }}\n/>"
+      },
+      "android": {
+        "component": "Switch",
+        "package": "androidx.compose.material3",
+        "template": "Switch(\n  checked = {{checked}},\n  onCheckedChange = { {{onCheckedChange}} }\n)"
+      },
+      "flutter": {
+        "component": "Switch",
+        "package": "material",
+        "template": "Switch(\n  value: {{value}},\n  onChanged: (bool value) { {{onChanged}} },\n)"
+      },
+      "vue": {
+        "component": "v-switch",
+        "package": "vuetify",
+        "template": "<v-switch\n  v-model='{{model}}'\n  :label='{{label}}'\n/>"
+      }
+    },
+
+    "usageGuidelines": {
+      "when": [
+        "Toggling a single option on or off",
+        "Changes take effect immediately",
+        "Enabling/disabling features or settings"
+      ],
+      "whenNot": [
+        "When changes require confirmation (use Checkbox instead)",
+        "For mutually exclusive options (use Radio buttons)"
+      ],
+      "bestPractices": [
+        "Label switches clearly to indicate what they control",
+        "Provide immediate visual feedback when toggled",
+        "Use for binary states only",
+        "Consider adding a label describing the current state"
+      ]
+    },
+
+    "relatedComponents": [
+      "Checkbox",
+      "RadioButton",
+      "ToggleButton"
+    ],
+
+    "references": {
+      "materialDesign": "https://m3.material.io/components/switch",
+      "figma": "https://www.figma.com/file/O9dL51Ri3LD8yURGPvtiuy"
+    }
+  }
+}

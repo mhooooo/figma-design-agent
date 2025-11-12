@@ -1,0 +1,173 @@
+{
+  "knowledgeBase": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-11-12T06:30:00Z",
+    "source": {
+      "figmaFileId": "O9dL51Ri3LD8yURGPvtiuy",
+      "figmaFileName": "Material 3 Design Kit (Community)",
+      "figmaVersion": "2285238729357478546"
+    }
+  },
+  "component": {
+    "name": "FAB",
+    "category": "Actions",
+    "designSystem": "Material Design 3",
+    "status": "stable",
+    "description": "A floating action button (FAB) represents the primary action of a screen. It appears in front of all screen content, typically as a circular shape with an icon in its center.",
+
+    "specifications": {
+      "dimensions": {
+        "small": {
+          "width": "40px",
+          "height": "40px"
+        },
+        "default": {
+          "width": "56px",
+          "height": "56px"
+        },
+        "large": {
+          "width": "96px",
+          "height": "96px"
+        },
+        "extended": {
+          "height": "56px",
+          "minWidth": "80px",
+          "padding": "0 20px"
+        }
+      },
+      "shape": {
+        "cornerRadius": {
+          "small": "12px",
+          "default": "16px",
+          "large": "28px",
+          "extended": "16px"
+        },
+        "type": "rounded"
+      },
+      "elevation": {
+        "default": "3",
+        "hover": "4"
+      }
+    },
+
+    "variants": [
+      {
+        "name": "Default",
+        "type": "standard",
+        "description": "Standard FAB",
+        "defaultState": true
+      },
+      {
+        "name": "Small",
+        "type": "small",
+        "description": "Smaller FAB for constrained spaces"
+      },
+      {
+        "name": "Large",
+        "type": "large",
+        "description": "Larger FAB for high emphasis"
+      },
+      {
+        "name": "Extended",
+        "type": "extended",
+        "description": "FAB with text label"
+      }
+    ],
+
+    "designTokens": {
+      "colors": {
+        "background": {
+          "token": "M3/sys/light/primary-container",
+          "value": { "r": 0.92, "g": 0.87, "b": 1.0, "a": 1.0 },
+          "hex": "#EADDFF"
+        },
+        "icon": {
+          "token": "M3/sys/light/on-primary-container",
+          "value": { "r": 0.13, "g": 0.07, "b": 0.21, "a": 1.0 },
+          "hex": "#21005D"
+        }
+      },
+      "elevation": {
+        "default": {
+          "token": "M3/Elevation Light/3",
+          "value": "0px 5px 5px rgba(0, 0, 0, 0.3), 0px 8px 10px rgba(0, 0, 0, 0.15)"
+        }
+      }
+    },
+
+    "accessibility": {
+      "role": "button",
+      "ariaLabel": "Descriptive action label",
+      "keyboardNavigation": {
+        "focusable": true,
+        "enterKey": true,
+        "spaceKey": true
+      },
+      "screenReaderSupport": {
+        "announceAction": true
+      },
+      "contrastRequirements": {
+        "minimum": "3:1",
+        "standard": "WCAG AA"
+      }
+    },
+
+    "platformImplementations": {
+      "web": {
+        "element": "button",
+        "classes": ["mdc-fab", "m3-fab"],
+        "template": "<button className='mdc-fab m3-fab {{size}}' aria-label='{{ariaLabel}}'>\n  <span className='mdc-fab__icon'>{{icon}}</span>\n  {{label && <span className='mdc-fab__label'>{{label}}</span>}}\n</button>"
+      },
+      "react": {
+        "component": "Fab",
+        "package": "@mui/material",
+        "template": "<Fab\n  color='primary'\n  aria-label='{{ariaLabel}}'\n  size='{{size}}'\n  variant='{{variant}}'\n>\n  {{icon}}\n</Fab>"
+      },
+      "android": {
+        "component": "FloatingActionButton",
+        "package": "androidx.compose.material3",
+        "template": "FloatingActionButton(\n  onClick = { {{onClick}} },\n  containerColor = MaterialTheme.colorScheme.primaryContainer\n) {\n  Icon({{icon}}, contentDescription = \"{{contentDescription}}\")\n}"
+      },
+      "flutter": {
+        "component": "FloatingActionButton",
+        "package": "material",
+        "template": "FloatingActionButton(\n  onPressed: {{onPressed}},\n  child: Icon({{icon}}),\n)"
+      },
+      "vue": {
+        "component": "v-fab",
+        "package": "vuetify",
+        "template": "<v-fab\n  :icon='{{icon}}'\n  :size='{{size}}'\n  @click='{{onClick}}'\n/>"
+      }
+    },
+
+    "usageGuidelines": {
+      "when": [
+        "Representing the primary action on a screen",
+        "Actions that are constructive (create, share, navigate)",
+        "Actions used frequently throughout the app"
+      ],
+      "whenNot": [
+        "For destructive actions (delete, remove)",
+        "For minor or secondary actions",
+        "When there are multiple primary actions"
+      ],
+      "bestPractices": [
+        "Use only one FAB per screen",
+        "Place in a consistent location across screens",
+        "Use meaningful icons that clearly represent the action",
+        "Consider extended FAB for text labels when needed"
+      ]
+    },
+
+    "relatedComponents": [
+      "Button",
+      "IconButton",
+      "ExtendedFAB"
+    ],
+
+    "references": {
+      "materialDesign": "https://m3.material.io/components/floating-action-button",
+      "figma": "https://www.figma.com/file/O9dL51Ri3LD8yURGPvtiuy"
+    }
+  }
+}

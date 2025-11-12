@@ -1,15 +1,100 @@
 {
-  "metadata": {
-    "version": "1.0.0",
-    "lastUpdated": "2025-11-12T06:00:00Z",
-    "component_count": 4
-  },
-  "vocabulary": ["Avatar", "Button", "Chip", "Card"],
+  "version": "1.0.0",
+  "generatedAt": "2025-11-12T00:04:58.644Z",
+  "knownComponents": [
+    "Avatar",
+    "Badge",
+    "Button",
+    "Card",
+    "Checkbox",
+    "Chip",
+    "Dialog",
+    "FAB",
+    "Menu",
+    "NavigationBar",
+    "RadioButton",
+    "Slider",
+    "Snackbar",
+    "Switch",
+    "Tabs",
+    "TextField"
+  ],
   "components": {
     "Avatar": {
       "name": "Avatar",
       "category": "User Representation",
       "description": "Avatars represent users or entities in the interface. They can display images, monograms, or status indicators.",
+      "variants": [
+        {
+          "name": "Avatar",
+          "type": "image",
+          "description": "Displays user profile image",
+          "defaultState": true
+        },
+        {
+          "name": "Monogram",
+          "type": "text",
+          "description": "Displays user initials when no image is available",
+          "defaultState": false
+        },
+        {
+          "name": "Check",
+          "type": "status",
+          "description": "Displays checkmark or status indicator",
+          "defaultState": false
+        }
+      ],
+      "designTokens": {
+        "colors": {
+          "background": {
+            "token": "M3/sys/light/primary-container",
+            "figmaStyleId": "53699:35830",
+            "value": {
+              "r": 0.918,
+              "g": 0.867,
+              "b": 1,
+              "a": 1
+            },
+            "hex": "#EADDFf"
+          }
+        }
+      },
+      "templates": {
+        "web": {
+          "template": "<div className='{{styles}} mdc-avatar m3-avatar' role='img' aria-label='{{ariaLabel}}'>\n  <img src='{{src}}' alt='{{alt}}' />\n</div>",
+          "element": "div",
+          "classes": [
+            "mdc-avatar",
+            "m3-avatar"
+          ]
+        },
+        "react": {
+          "template": "<Avatar className='{{styles}}' src='{{src}}' alt='{{alt}}' sx={{ width: 40, height: 40 }} />",
+          "component": "Avatar",
+          "package": "@mui/material"
+        },
+        "android": {
+          "template": "Avatar(\n  modifier = Modifier.size(40.dp),\n  contentDescription = \"{{contentDescription}}\"\n) {\n  AsyncImage(model = \"{{imageUrl}}\", contentDescription = null)\n}",
+          "component": "Avatar",
+          "package": "androidx.compose.material3"
+        },
+        "flutter": {
+          "template": "CircleAvatar(\n  radius: 20,\n  backgroundImage: NetworkImage('{{imageUrl}}'),\n  child: {{fallbackChild}},\n)",
+          "component": "CircleAvatar",
+          "package": "material"
+        },
+        "vue": {
+          "template": "<v-avatar :class='{{styles}}' size='40'>\n  <v-img :src='{{src}}' :alt='{{alt}}' />\n</v-avatar>",
+          "component": "v-avatar",
+          "package": "vuetify"
+        }
+      },
+      "propsMapping": {},
+      "accessibility": {
+        "role": "img",
+        "ariaLabel": "User avatar",
+        "altTextRequired": true
+      },
       "specifications": {
         "dimensions": {
           "default": {
@@ -22,48 +107,100 @@
           "cornerRadius": "100px",
           "type": "circle"
         }
-      },
+      }
+    },
+    "Badge": {
+      "name": "Badge",
+      "category": "Status",
+      "description": "Badges display a small count or status descriptor on another element, such as an icon or navigation item.",
       "variants": [
         {
-          "name": "Avatar",
-          "type": "image",
-          "description": "Displays user profile image",
-          "defaultState": true
+          "name": "Dot",
+          "type": "dot",
+          "description": "Small dot indicator without count",
+          "defaultState": false
         },
         {
-          "name": "Monogram",
-          "type": "text",
-          "description": "Displays user initials when no image is available"
+          "name": "Count",
+          "type": "count",
+          "description": "Badge with numerical count",
+          "defaultState": true
         }
       ],
-      "design_tokens": {
-        "background": "M3/sys/light/primary-container"
+      "designTokens": {
+        "colors": {
+          "background": {
+            "token": "M3/sys/light/error",
+            "value": {
+              "r": 0.73,
+              "g": 0.11,
+              "b": 0.11,
+              "a": 1
+            },
+            "hex": "#BA1A1A"
+          },
+          "text": {
+            "token": "M3/sys/light/on-error",
+            "value": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "hex": "#FFFFFF"
+          }
+        }
       },
-      "platform_implementations": {
+      "templates": {
         "web": {
-          "element": "div",
-          "classes": ["mdc-avatar", "m3-avatar"],
-          "template": "<div className='{{styles}} mdc-avatar m3-avatar' role='img' aria-label='{{ariaLabel}}'>\n  <img src='{{src}}' alt='{{alt}}' />\n</div>"
+          "template": "<div className='mdc-badge-container'>\n  {{anchor}}\n  <span className='mdc-badge {{variant}}' aria-label='{{ariaLabel}}'>\n    {{content}}\n  </span>\n</div>",
+          "element": "span",
+          "classes": [
+            "mdc-badge",
+            "m3-badge"
+          ]
         },
         "react": {
-          "component": "Avatar",
-          "package": "@mui/material",
-          "template": "<Avatar className='{{styles}}' src='{{src}}' alt='{{alt}}' sx={{ width: 40, height: 40 }} />"
+          "template": "<Badge\n  badgeContent={{badgeContent}}\n  color='{{color}}'\n  variant='{{variant}}'\n>\n  {{children}}\n</Badge>",
+          "component": "Badge",
+          "package": "@mui/material"
         },
         "android": {
-          "component": "Avatar",
-          "package": "androidx.compose.material3",
-          "template": "Avatar(\n  modifier = Modifier.size(40.dp),\n  contentDescription = \"{{contentDescription}}\"\n) {\n  AsyncImage(model = \"{{imageUrl}}\", contentDescription = null)\n}"
+          "template": "BadgedBox(\n  badge = {\n    Badge { Text(\"{{count}}\") }\n  }\n) {\n  {{content}}\n}",
+          "component": "Badge / BadgedBox",
+          "package": "androidx.compose.material3"
         },
         "flutter": {
-          "component": "CircleAvatar",
-          "package": "material",
-          "template": "CircleAvatar(\n  radius: 20,\n  backgroundImage: NetworkImage('{{imageUrl}}'),\n  child: {{fallbackChild}},\n)"
+          "template": "Badge(\n  label: Text('{{count}}'),\n  child: {{child}},\n)",
+          "component": "Badge",
+          "package": "material"
         },
         "vue": {
-          "component": "v-avatar",
-          "package": "vuetify",
-          "template": "<v-avatar :class='{{styles}}' size='40'>\n  <v-img :src='{{src}}' :alt='{{alt}}' />\n</v-avatar>"
+          "template": "<v-badge\n  :content='{{content}}'\n  :color='{{color}}'\n  :dot='{{dot}}'\n>\n  {{children}}\n</v-badge>",
+          "component": "v-badge",
+          "package": "vuetify"
+        }
+      },
+      "propsMapping": {},
+      "accessibility": {
+        "role": "status",
+        "ariaLabel": "Notification count"
+      },
+      "specifications": {
+        "dimensions": {
+          "small": {
+            "width": "6px",
+            "height": "6px"
+          },
+          "default": {
+            "minWidth": "16px",
+            "height": "16px",
+            "padding": "0 4px"
+          }
+        },
+        "shape": {
+          "cornerRadius": "8px",
+          "type": "pill"
         }
       }
     },
@@ -71,6 +208,139 @@
       "name": "Button",
       "category": "Actions",
       "description": "Buttons help people initiate actions, from sending an email, to sharing a document, to liking a post.",
+      "variants": [
+        {
+          "name": "Filled",
+          "type": "elevated",
+          "description": "High emphasis button with filled background",
+          "defaultState": true
+        },
+        {
+          "name": "Outlined",
+          "type": "bordered",
+          "description": "Medium emphasis button with border",
+          "defaultState": false
+        },
+        {
+          "name": "Text",
+          "type": "minimal",
+          "description": "Low emphasis button with no background or border",
+          "defaultState": false
+        },
+        {
+          "name": "Elevated",
+          "type": "elevated",
+          "description": "Filled button with elevation shadow",
+          "defaultState": false
+        },
+        {
+          "name": "Tonal",
+          "type": "filled",
+          "description": "Filled button with secondary container color",
+          "defaultState": false
+        }
+      ],
+      "designTokens": {
+        "colors": {
+          "filled": {
+            "background": {
+              "token": "M3/sys/light/primary",
+              "value": {
+                "r": 0.4,
+                "g": 0.31,
+                "b": 0.64,
+                "a": 1
+              },
+              "hex": "#6750A4"
+            },
+            "text": {
+              "token": "M3/sys/light/on-primary",
+              "value": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              },
+              "hex": "#FFFFFF"
+            }
+          },
+          "outlined": {
+            "border": {
+              "token": "M3/sys/light/outline",
+              "value": {
+                "r": 0.46,
+                "g": 0.44,
+                "b": 0.5,
+                "a": 1
+              },
+              "hex": "#757075"
+            },
+            "text": {
+              "token": "M3/sys/light/primary",
+              "value": {
+                "r": 0.4,
+                "g": 0.31,
+                "b": 0.64,
+                "a": 1
+              },
+              "hex": "#6750A4"
+            }
+          },
+          "text": {
+            "text": {
+              "token": "M3/sys/light/primary",
+              "value": {
+                "r": 0.4,
+                "g": 0.31,
+                "b": 0.64,
+                "a": 1
+              },
+              "hex": "#6750A4"
+            }
+          }
+        },
+        "elevation": {
+          "elevated": {
+            "token": "M3/Elevation Light/1",
+            "value": "0px 1px 2px rgba(0, 0, 0, 0.3), 0px 1px 3px rgba(0, 0, 0, 0.15)"
+          }
+        }
+      },
+      "templates": {
+        "web": {
+          "template": "<button className='{{styles}} mdc-button m3-button' type='{{type}}' disabled={{disabled}}>\n  {{icon && <span className='mdc-button__icon'>{{icon}}</span>}}\n  <span className='mdc-button__label'>{{label}}</span>\n</button>",
+          "element": "button",
+          "classes": [
+            "mdc-button",
+            "m3-button"
+          ]
+        },
+        "react": {
+          "template": "<Button \n  variant='{{variant}}' \n  className='{{styles}}' \n  disabled={{disabled}}\n  startIcon={{icon}}\n>\n  {{label}}\n</Button>",
+          "component": "Button",
+          "package": "@mui/material"
+        },
+        "android": {
+          "template": "Button(\n  onClick = { {{onClick}} },\n  modifier = Modifier{{modifier}},\n  enabled = {{enabled}}\n) {\n  {{icon && Icon(icon, contentDescription = null)}}\n  Text(\"{{label}}\")\n}",
+          "component": "Button",
+          "package": "androidx.compose.material3"
+        },
+        "flutter": {
+          "template": "ElevatedButton(\n  onPressed: {{onPressed}},\n  child: Text('{{label}}'),\n)",
+          "component": "ElevatedButton / OutlinedButton / TextButton",
+          "package": "material"
+        },
+        "vue": {
+          "template": "<v-btn \n  :variant='{{variant}}' \n  :disabled='{{disabled}}'\n  :prepend-icon='{{icon}}'\n>\n  {{label}}\n</v-btn>",
+          "component": "v-btn",
+          "package": "vuetify"
+        }
+      },
+      "propsMapping": {},
+      "accessibility": {
+        "role": "button",
+        "ariaLabel": "Descriptive button label"
+      },
       "specifications": {
         "dimensions": {
           "default": {
@@ -83,130 +353,133 @@
           "cornerRadius": "20px",
           "type": "rounded"
         }
-      },
-      "variants": [
-        {
-          "name": "Filled",
-          "type": "elevated",
-          "description": "High emphasis button with filled background",
-          "defaultState": true
-        },
-        {
-          "name": "Outlined",
-          "type": "bordered",
-          "description": "Medium emphasis button with border"
-        },
-        {
-          "name": "Text",
-          "type": "minimal",
-          "description": "Low emphasis button with no background or border"
-        }
-      ],
-      "design_tokens": {
-        "background": "M3/sys/light/primary",
-        "text": "M3/sys/light/on-primary",
-        "outline": "M3/sys/light/outline"
-      },
-      "platform_implementations": {
-        "web": {
-          "element": "button",
-          "classes": ["mdc-button", "m3-button"],
-          "template": "<button className='{{styles}} mdc-button m3-button' type='{{type}}' disabled={{disabled}}>\n  {{icon && <span className='mdc-button__icon'>{{icon}}</span>}}\n  <span className='mdc-button__label'>{{label}}</span>\n</button>"
-        },
-        "react": {
-          "component": "Button",
-          "package": "@mui/material",
-          "template": "<Button \n  variant='{{variant}}' \n  className='{{styles}}' \n  disabled={{disabled}}\n  startIcon={{icon}}\n>\n  {{label}}\n</Button>"
-        },
-        "android": {
-          "component": "Button",
-          "package": "androidx.compose.material3",
-          "template": "Button(\n  onClick = { {{onClick}} },\n  modifier = Modifier{{modifier}},\n  enabled = {{enabled}}\n) {\n  {{icon && Icon(icon, contentDescription = null)}}\n  Text(\"{{label}}\")\n}"
-        },
-        "flutter": {
-          "component": "ElevatedButton",
-          "package": "material",
-          "template": "ElevatedButton(\n  onPressed: {{onPressed}},\n  child: Text('{{label}}'),\n)"
-        },
-        "vue": {
-          "component": "v-btn",
-          "package": "vuetify",
-          "template": "<v-btn \n  :variant='{{variant}}' \n  :disabled='{{disabled}}'\n  :prepend-icon='{{icon}}'\n>\n  {{label}}\n</v-btn>"
-        }
-      }
-    },
-    "Chip": {
-      "name": "Chip",
-      "category": "Selection & Input",
-      "description": "Chips help people enter information, make selections, filter content, or trigger actions.",
-      "specifications": {
-        "dimensions": {
-          "default": {
-            "height": "32px",
-            "minWidth": "auto",
-            "padding": "0 16px"
-          }
-        },
-        "shape": {
-          "cornerRadius": "8px",
-          "type": "rounded"
-        }
-      },
-      "variants": [
-        {
-          "name": "Filter",
-          "type": "selection",
-          "description": "Chips used to filter content, can be selected/deselected",
-          "defaultState": true
-        },
-        {
-          "name": "Input",
-          "type": "input",
-          "description": "Chips that represent discrete pieces of information entered by users"
-        },
-        {
-          "name": "Suggestion",
-          "type": "action",
-          "description": "Chips that provide dynamic suggestions"
-        }
-      ],
-      "design_tokens": {
-        "background": "M3/sys/light/surface-variant",
-        "text": "M3/sys/light/on-surface-variant",
-        "selectedBackground": "M3/sys/light/secondary-container"
-      },
-      "platform_implementations": {
-        "web": {
-          "element": "div",
-          "classes": ["mdc-chip", "m3-chip"],
-          "template": "<div className='{{styles}} mdc-chip m3-chip' role='button' aria-selected={{selected}}>\n  {{leadingIcon && <span className='mdc-chip__icon mdc-chip__icon--leading'>{{leadingIcon}}</span>}}\n  <span className='mdc-chip__text'>{{label}}</span>\n  {{trailingIcon && <span className='mdc-chip__icon mdc-chip__icon--trailing'>{{trailingIcon}}</span>}}\n</div>"
-        },
-        "react": {
-          "component": "Chip",
-          "package": "@mui/material",
-          "template": "<Chip \n  label='{{label}}' \n  className='{{styles}}'\n  variant='{{variant}}'\n  onDelete={{onDelete}}\n  icon={{icon}}\n  clickable={{clickable}}\n/>"
-        },
-        "android": {
-          "component": "FilterChip",
-          "package": "androidx.compose.material3",
-          "template": "FilterChip(\n  selected = {{selected}},\n  onClick = { {{onClick}} },\n  label = { Text(\"{{label}}\") },\n  leadingIcon = {{icon}}\n)"
-        },
-        "flutter": {
-          "component": "FilterChip",
-          "package": "material",
-          "template": "FilterChip(\n  label: Text('{{label}}'),\n  selected: {{selected}},\n  onSelected: (bool value) { {{onSelected}} },\n)"
-        },
-        "vue": {
-          "component": "v-chip",
-          "package": "vuetify",
-          "template": "<v-chip\n  :closable='{{closable}}'\n  :variant='{{variant}}'\n  :prepend-icon='{{icon}}'\n>\n  {{label}}\n</v-chip>"
-        }
       }
     },
     "Card": {
       "name": "Card",
       "category": "Containers",
       "description": "Cards contain content and actions about a single subject. They can display a wide variety of content, including text, images, actions, and rich media.",
+      "variants": [
+        {
+          "name": "Filled",
+          "type": "filled",
+          "description": "Card with solid background color",
+          "defaultState": true
+        },
+        {
+          "name": "Elevated",
+          "type": "elevated",
+          "description": "Card with elevation shadow",
+          "defaultState": false
+        },
+        {
+          "name": "Outlined",
+          "type": "outlined",
+          "description": "Card with border and no fill",
+          "defaultState": false
+        }
+      ],
+      "designTokens": {
+        "colors": {
+          "filled": {
+            "background": {
+              "token": "M3/sys/light/surface-variant",
+              "value": {
+                "r": 0.9,
+                "g": 0.87,
+                "b": 0.93,
+                "a": 1
+              },
+              "hex": "#E6DFE9"
+            },
+            "text": {
+              "token": "M3/sys/light/on-surface-variant",
+              "value": {
+                "r": 0.29,
+                "g": 0.26,
+                "b": 0.31,
+                "a": 1
+              },
+              "hex": "#49454F"
+            }
+          },
+          "elevated": {
+            "background": {
+              "token": "M3/sys/light/surface",
+              "value": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              },
+              "hex": "#FFFFFF"
+            }
+          },
+          "outlined": {
+            "border": {
+              "token": "M3/sys/light/outline",
+              "value": {
+                "r": 0.46,
+                "g": 0.44,
+                "b": 0.5,
+                "a": 1
+              },
+              "hex": "#757075"
+            },
+            "background": {
+              "token": "M3/sys/light/surface",
+              "value": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              },
+              "hex": "#FFFFFF"
+            }
+          }
+        },
+        "elevation": {
+          "elevated": {
+            "token": "M3/Elevation Light/1",
+            "value": "0px 1px 2px rgba(0, 0, 0, 0.3), 0px 1px 3px rgba(0, 0, 0, 0.15)"
+          }
+        }
+      },
+      "templates": {
+        "web": {
+          "template": "<div className='{{styles}} mdc-card m3-card'>\n  {{media && <div className='mdc-card__media'>{{media}}</div>}}\n  <div className='mdc-card__content'>\n    {{title && <h2 className='mdc-card__title'>{{title}}</h2>}}\n    {{subtitle && <h3 className='mdc-card__subtitle'>{{subtitle}}</h3>}}\n    <p className='mdc-card__body'>{{body}}</p>\n  </div>\n  {{actions && <div className='mdc-card__actions'>{{actions}}</div>}}\n</div>",
+          "element": "div",
+          "classes": [
+            "mdc-card",
+            "m3-card"
+          ]
+        },
+        "react": {
+          "template": "<Card variant='{{variant}}' className='{{styles}}'>\n  {{media && <CardMedia component='img' image={{image}} alt={{alt}} />}}\n  <CardContent>\n    {{title && <Typography variant='h5'>{{title}}</Typography>}}\n    {{subtitle && <Typography variant='subtitle1'>{{subtitle}}</Typography>}}\n    <Typography variant='body2'>{{body}}</Typography>\n  </CardContent>\n  {{actions && <CardActions>{{actions}}</CardActions>}}\n</Card>",
+          "component": "Card",
+          "package": "@mui/material"
+        },
+        "android": {
+          "template": "Card(\n  modifier = Modifier{{modifier}},\n  elevation = CardDefaults.cardElevation(defaultElevation = {{elevation}}.dp)\n) {\n  Column(modifier = Modifier.padding(16.dp)) {\n    {{content}}\n  }\n}",
+          "component": "Card / ElevatedCard / OutlinedCard",
+          "package": "androidx.compose.material3"
+        },
+        "flutter": {
+          "template": "Card(\n  elevation: {{elevation}},\n  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),\n  child: Padding(\n    padding: EdgeInsets.all(16),\n    child: Column(\n      children: [{{content}}],\n    ),\n  ),\n)",
+          "component": "Card",
+          "package": "material"
+        },
+        "vue": {
+          "template": "<v-card :variant='{{variant}}' :elevation='{{elevation}}'>\n  <v-img v-if='{{image}}' :src='{{image}}' />\n  <v-card-title>{{title}}</v-card-title>\n  <v-card-subtitle>{{subtitle}}</v-card-subtitle>\n  <v-card-text>{{body}}</v-card-text>\n  <v-card-actions v-if='{{actions}}'>{{actions}}</v-card-actions>\n</v-card>",
+          "component": "v-card",
+          "package": "vuetify"
+        }
+      },
+      "propsMapping": {},
+      "accessibility": {
+        "role": "article",
+        "ariaLabel": "Card containing related content"
+      },
       "specifications": {
         "dimensions": {
           "default": {
@@ -219,55 +492,1352 @@
           "cornerRadius": "12px",
           "type": "rounded"
         }
+      }
+    },
+    "Checkbox": {
+      "name": "Checkbox",
+      "category": "Selection",
+      "description": "Checkboxes allow users to select one or more items from a set. Checkboxes can turn an option on or off.",
+      "variants": [
+        {
+          "name": "Default",
+          "type": "standard",
+          "description": "Standard checkbox",
+          "defaultState": true
+        }
+      ],
+      "designTokens": {
+        "colors": {
+          "checked": {
+            "background": {
+              "token": "M3/sys/light/primary",
+              "value": {
+                "r": 0.4,
+                "g": 0.31,
+                "b": 0.64,
+                "a": 1
+              },
+              "hex": "#6750A4"
+            },
+            "checkmark": {
+              "token": "M3/sys/light/on-primary",
+              "value": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              },
+              "hex": "#FFFFFF"
+            }
+          },
+          "unchecked": {
+            "border": {
+              "token": "M3/sys/light/on-surface-variant",
+              "value": {
+                "r": 0.29,
+                "g": 0.26,
+                "b": 0.31,
+                "a": 1
+              },
+              "hex": "#49454F"
+            }
+          }
+        }
       },
+      "templates": {
+        "web": {
+          "template": "<div className='mdc-checkbox'>\n  <input type='checkbox' className='mdc-checkbox__native-control' checked={{checked}} />\n  <div className='mdc-checkbox__background'>\n    <svg className='mdc-checkbox__checkmark' viewBox='0 0 24 24'>\n      <path className='mdc-checkbox__checkmark-path' fill='none' d='M1.73,12.91 8.1,19.28 22.79,4.59' />\n    </svg>\n  </div>\n</div>",
+          "element": "input",
+          "classes": [
+            "mdc-checkbox",
+            "m3-checkbox"
+          ]
+        },
+        "react": {
+          "template": "<Checkbox\n  checked={{checked}}\n  onChange={{onChange}}\n  inputProps={{ 'aria-label': '{{ariaLabel}}' }}\n/>",
+          "component": "Checkbox",
+          "package": "@mui/material"
+        },
+        "android": {
+          "template": "Checkbox(\n  checked = {{checked}},\n  onCheckedChange = { {{onCheckedChange}} }\n)",
+          "component": "Checkbox",
+          "package": "androidx.compose.material3"
+        },
+        "flutter": {
+          "template": "Checkbox(\n  value: {{value}},\n  onChanged: (bool? value) { {{onChanged}} },\n)",
+          "component": "Checkbox",
+          "package": "material"
+        },
+        "vue": {
+          "template": "<v-checkbox\n  v-model='{{model}}'\n  :label='{{label}}'\n/>",
+          "component": "v-checkbox",
+          "package": "vuetify"
+        }
+      },
+      "propsMapping": {},
+      "accessibility": {
+        "role": "checkbox",
+        "ariaLabel": "Checkbox label"
+      },
+      "specifications": {
+        "dimensions": {
+          "default": {
+            "width": "18px",
+            "height": "18px"
+          }
+        },
+        "shape": {
+          "cornerRadius": "2px",
+          "type": "rounded"
+        }
+      }
+    },
+    "Chip": {
+      "name": "Chip",
+      "category": "Selection & Input",
+      "description": "Chips help people enter information, make selections, filter content, or trigger actions. Chips can show multiple interactive elements together in the same area, such as a list of selectable movie times, or a series of email contacts.",
+      "variants": [
+        {
+          "name": "Assist",
+          "type": "action",
+          "description": "Chips that help users take actions or get smart suggestions",
+          "defaultState": false
+        },
+        {
+          "name": "Filter",
+          "type": "selection",
+          "description": "Chips used to filter content, can be selected/deselected",
+          "defaultState": true
+        },
+        {
+          "name": "Input",
+          "type": "input",
+          "description": "Chips that represent discrete pieces of information entered by users",
+          "defaultState": false
+        },
+        {
+          "name": "Suggestion",
+          "type": "action",
+          "description": "Chips that provide dynamic suggestions",
+          "defaultState": false
+        }
+      ],
+      "designTokens": {
+        "colors": {
+          "default": {
+            "background": {
+              "token": "M3/sys/light/surface-variant",
+              "value": {
+                "r": 0.9,
+                "g": 0.87,
+                "b": 0.93,
+                "a": 1
+              },
+              "hex": "#E6DFE9"
+            },
+            "text": {
+              "token": "M3/sys/light/on-surface-variant",
+              "value": {
+                "r": 0.29,
+                "g": 0.26,
+                "b": 0.31,
+                "a": 1
+              },
+              "hex": "#49454F"
+            }
+          },
+          "selected": {
+            "background": {
+              "token": "M3/sys/light/secondary-container",
+              "value": {
+                "r": 0.9,
+                "g": 0.87,
+                "b": 1,
+                "a": 1
+              },
+              "hex": "#E8DEF8"
+            },
+            "text": {
+              "token": "M3/sys/light/on-secondary-container",
+              "value": {
+                "r": 0.11,
+                "g": 0.11,
+                "b": 0.19,
+                "a": 1
+              },
+              "hex": "#1D1B20"
+            }
+          },
+          "outlined": {
+            "border": {
+              "token": "M3/sys/light/outline",
+              "value": {
+                "r": 0.46,
+                "g": 0.44,
+                "b": 0.5,
+                "a": 1
+              },
+              "hex": "#757075"
+            }
+          }
+        }
+      },
+      "templates": {
+        "web": {
+          "template": "<div className='{{styles}} mdc-chip m3-chip' role='button' aria-selected={{selected}}>\n  {{leadingIcon && <span className='mdc-chip__icon mdc-chip__icon--leading'>{{leadingIcon}}</span>}}\n  <span className='mdc-chip__text'>{{label}}</span>\n  {{trailingIcon && <span className='mdc-chip__icon mdc-chip__icon--trailing'>{{trailingIcon}}</span>}}\n</div>",
+          "element": "div",
+          "classes": [
+            "mdc-chip",
+            "m3-chip"
+          ]
+        },
+        "react": {
+          "template": "<Chip \n  label='{{label}}' \n  className='{{styles}}'\n  variant='{{variant}}'\n  onDelete={{onDelete}}\n  icon={{icon}}\n  clickable={{clickable}}\n/>",
+          "component": "Chip",
+          "package": "@mui/material"
+        },
+        "android": {
+          "template": "FilterChip(\n  selected = {{selected}},\n  onClick = { {{onClick}} },\n  label = { Text(\"{{label}}\") },\n  leadingIcon = {{icon}}\n)",
+          "component": "FilterChip / AssistChip / InputChip / SuggestionChip",
+          "package": "androidx.compose.material3"
+        },
+        "flutter": {
+          "template": "FilterChip(\n  label: Text('{{label}}'),\n  selected: {{selected}},\n  onSelected: (bool value) { {{onSelected}} },\n)",
+          "component": "Chip / FilterChip / InputChip",
+          "package": "material"
+        },
+        "vue": {
+          "template": "<v-chip\n  :closable='{{closable}}'\n  :variant='{{variant}}'\n  :prepend-icon='{{icon}}'\n>\n  {{label}}\n</v-chip>",
+          "component": "v-chip",
+          "package": "vuetify"
+        }
+      },
+      "propsMapping": {},
+      "accessibility": {
+        "role": "button",
+        "ariaLabel": "Chip label with optional action"
+      },
+      "specifications": {
+        "dimensions": {
+          "default": {
+            "height": "32px",
+            "minWidth": "auto",
+            "padding": "0 16px"
+          }
+        },
+        "shape": {
+          "cornerRadius": "8px",
+          "type": "rounded"
+        }
+      }
+    },
+    "Dialog": {
+      "name": "Dialog",
+      "category": "Feedback",
+      "description": "Dialogs inform users about a task and can contain critical information, require decisions, or involve multiple tasks.",
+      "variants": [
+        {
+          "name": "Basic",
+          "type": "basic",
+          "description": "Standard dialog with title and actions",
+          "defaultState": true
+        },
+        {
+          "name": "Full Screen",
+          "type": "fullscreen",
+          "description": "Dialog that takes up the entire screen",
+          "defaultState": false
+        }
+      ],
+      "designTokens": {
+        "colors": {
+          "background": {
+            "token": "M3/sys/light/surface",
+            "value": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "hex": "#FFFFFF"
+          },
+          "text": {
+            "token": "M3/sys/light/on-surface",
+            "value": {
+              "r": 0.11,
+              "g": 0.11,
+              "b": 0.13,
+              "a": 1
+            },
+            "hex": "#1C1B1F"
+          },
+          "scrim": {
+            "token": "M3/sys/light/scrim",
+            "value": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0.32
+            },
+            "hex": "#000000"
+          }
+        },
+        "elevation": {
+          "shadow": {
+            "token": "M3/Elevation Light/3",
+            "value": "0px 5px 5px rgba(0, 0, 0, 0.3), 0px 8px 10px rgba(0, 0, 0, 0.15)"
+          }
+        }
+      },
+      "templates": {
+        "web": {
+          "template": "<dialog className='mdc-dialog m3-dialog' role='dialog' aria-modal='true'>\n  <div className='mdc-dialog__container'>\n    <div className='mdc-dialog__surface'>\n      <h2 className='mdc-dialog__title'>{{title}}</h2>\n      <div className='mdc-dialog__content'>{{content}}</div>\n      <div className='mdc-dialog__actions'>{{actions}}</div>\n    </div>\n  </div>\n  <div className='mdc-dialog__scrim'></div>\n</dialog>",
+          "element": "dialog",
+          "classes": [
+            "mdc-dialog",
+            "m3-dialog"
+          ]
+        },
+        "react": {
+          "template": "<Dialog open={{open}} onClose={{onClose}}>\n  <DialogTitle>{{title}}</DialogTitle>\n  <DialogContent>\n    {{content}}\n  </DialogContent>\n  <DialogActions>\n    {{actions}}\n  </DialogActions>\n</Dialog>",
+          "component": "Dialog",
+          "package": "@mui/material"
+        },
+        "android": {
+          "template": "AlertDialog(\n  onDismissRequest = { {{onDismiss}} },\n  title = { Text(\"{{title}}\") },\n  text = { Text(\"{{content}}\") },\n  confirmButton = { {{confirmButton}} },\n  dismissButton = { {{dismissButton}} }\n)",
+          "component": "AlertDialog",
+          "package": "androidx.compose.material3"
+        },
+        "flutter": {
+          "template": "AlertDialog(\n  title: Text('{{title}}'),\n  content: Text('{{content}}'),\n  actions: [\n    {{actions}}\n  ],\n)",
+          "component": "AlertDialog",
+          "package": "material"
+        },
+        "vue": {
+          "template": "<v-dialog v-model='{{model}}' max-width='560'>\n  <v-card>\n    <v-card-title>{{title}}</v-card-title>\n    <v-card-text>{{content}}</v-card-text>\n    <v-card-actions>{{actions}}</v-card-actions>\n  </v-card>\n</v-dialog>",
+          "component": "v-dialog",
+          "package": "vuetify"
+        }
+      },
+      "propsMapping": {},
+      "accessibility": {
+        "role": "dialog",
+        "ariaLabel": "Dialog title"
+      },
+      "specifications": {
+        "dimensions": {
+          "default": {
+            "minWidth": "280px",
+            "maxWidth": "560px",
+            "padding": "24px"
+          }
+        },
+        "shape": {
+          "cornerRadius": "28px",
+          "type": "rounded"
+        }
+      }
+    },
+    "FAB": {
+      "name": "FAB",
+      "category": "Actions",
+      "description": "A floating action button (FAB) represents the primary action of a screen. It appears in front of all screen content, typically as a circular shape with an icon in its center.",
+      "variants": [
+        {
+          "name": "Default",
+          "type": "standard",
+          "description": "Standard FAB",
+          "defaultState": true
+        },
+        {
+          "name": "Small",
+          "type": "small",
+          "description": "Smaller FAB for constrained spaces",
+          "defaultState": false
+        },
+        {
+          "name": "Large",
+          "type": "large",
+          "description": "Larger FAB for high emphasis",
+          "defaultState": false
+        },
+        {
+          "name": "Extended",
+          "type": "extended",
+          "description": "FAB with text label",
+          "defaultState": false
+        }
+      ],
+      "designTokens": {
+        "colors": {
+          "background": {
+            "token": "M3/sys/light/primary-container",
+            "value": {
+              "r": 0.92,
+              "g": 0.87,
+              "b": 1,
+              "a": 1
+            },
+            "hex": "#EADDFF"
+          },
+          "icon": {
+            "token": "M3/sys/light/on-primary-container",
+            "value": {
+              "r": 0.13,
+              "g": 0.07,
+              "b": 0.21,
+              "a": 1
+            },
+            "hex": "#21005D"
+          }
+        },
+        "elevation": {
+          "default": {
+            "token": "M3/Elevation Light/3",
+            "value": "0px 5px 5px rgba(0, 0, 0, 0.3), 0px 8px 10px rgba(0, 0, 0, 0.15)"
+          }
+        }
+      },
+      "templates": {
+        "web": {
+          "template": "<button className='mdc-fab m3-fab {{size}}' aria-label='{{ariaLabel}}'>\n  <span className='mdc-fab__icon'>{{icon}}</span>\n  {{label && <span className='mdc-fab__label'>{{label}}</span>}}\n</button>",
+          "element": "button",
+          "classes": [
+            "mdc-fab",
+            "m3-fab"
+          ]
+        },
+        "react": {
+          "template": "<Fab\n  color='primary'\n  aria-label='{{ariaLabel}}'\n  size='{{size}}'\n  variant='{{variant}}'\n>\n  {{icon}}\n</Fab>",
+          "component": "Fab",
+          "package": "@mui/material"
+        },
+        "android": {
+          "template": "FloatingActionButton(\n  onClick = { {{onClick}} },\n  containerColor = MaterialTheme.colorScheme.primaryContainer\n) {\n  Icon({{icon}}, contentDescription = \"{{contentDescription}}\")\n}",
+          "component": "FloatingActionButton",
+          "package": "androidx.compose.material3"
+        },
+        "flutter": {
+          "template": "FloatingActionButton(\n  onPressed: {{onPressed}},\n  child: Icon({{icon}}),\n)",
+          "component": "FloatingActionButton",
+          "package": "material"
+        },
+        "vue": {
+          "template": "<v-fab\n  :icon='{{icon}}'\n  :size='{{size}}'\n  @click='{{onClick}}'\n/>",
+          "component": "v-fab",
+          "package": "vuetify"
+        }
+      },
+      "propsMapping": {},
+      "accessibility": {
+        "role": "button",
+        "ariaLabel": "Descriptive action label"
+      },
+      "specifications": {
+        "dimensions": {
+          "small": {
+            "width": "40px",
+            "height": "40px"
+          },
+          "default": {
+            "width": "56px",
+            "height": "56px"
+          },
+          "large": {
+            "width": "96px",
+            "height": "96px"
+          },
+          "extended": {
+            "height": "56px",
+            "minWidth": "80px",
+            "padding": "0 20px"
+          }
+        },
+        "shape": {
+          "cornerRadius": {
+            "small": "12px",
+            "default": "16px",
+            "large": "28px",
+            "extended": "16px"
+          },
+          "type": "rounded"
+        }
+      }
+    },
+    "Menu": {
+      "name": "Menu",
+      "category": "Navigation",
+      "description": "Menus display a list of choices on temporary surfaces. They appear when users interact with a button, action, or other control.",
+      "variants": [
+        {
+          "name": "Default",
+          "type": "standard",
+          "description": "Standard dropdown menu",
+          "defaultState": true
+        },
+        {
+          "name": "Context",
+          "type": "context",
+          "description": "Context menu triggered by right-click",
+          "defaultState": false
+        }
+      ],
+      "designTokens": {
+        "colors": {
+          "background": {
+            "token": "M3/sys/light/surface",
+            "value": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "hex": "#FFFFFF"
+          },
+          "text": {
+            "token": "M3/sys/light/on-surface",
+            "value": {
+              "r": 0.11,
+              "g": 0.11,
+              "b": 0.13,
+              "a": 1
+            },
+            "hex": "#1C1B1F"
+          },
+          "hover": {
+            "token": "M3/sys/light/on-surface",
+            "value": {
+              "r": 0.11,
+              "g": 0.11,
+              "b": 0.13,
+              "a": 0.08
+            },
+            "hex": "#1C1B1F"
+          }
+        },
+        "elevation": {
+          "shadow": {
+            "token": "M3/Elevation Light/2",
+            "value": "0px 2px 4px rgba(0, 0, 0, 0.3), 0px 4px 5px rgba(0, 0, 0, 0.15)"
+          }
+        }
+      },
+      "templates": {
+        "web": {
+          "template": "<div className='mdc-menu' role='menu'>\n  <ul className='mdc-menu__list'>\n    {{items.map((item, index) => (\n      <li className='mdc-menu__item' role='menuitem' key={{index}}>\n        {{item.icon && <span className='mdc-menu__item-icon'>{{item.icon}}</span>}}\n        <span className='mdc-menu__item-text'>{{item.label}}</span>\n      </li>\n    ))}}\n  </ul>\n</div>",
+          "element": "div",
+          "classes": [
+            "mdc-menu",
+            "m3-menu"
+          ]
+        },
+        "react": {
+          "template": "<Menu\n  anchorEl={{anchorEl}}\n  open={{open}}\n  onClose={{onClose}}\n>\n  {{items.map((item, index) => (\n    <MenuItem key={{index}} onClick={{item.onClick}}>\n      {{item.icon && <ListItemIcon>{{item.icon}}</ListItemIcon>}}\n      <ListItemText>{{item.label}}</ListItemText>\n    </MenuItem>\n  ))}}\n</Menu>",
+          "component": "Menu",
+          "package": "@mui/material"
+        },
+        "android": {
+          "template": "DropdownMenu(\n  expanded = {{expanded}},\n  onDismissRequest = { {{onDismiss}} }\n) {\n  items.forEach { item ->\n    DropdownMenuItem(\n      text = { Text({{item.label}}) },\n      onClick = { {{item.onClick}}() },\n      leadingIcon = {{item.icon}}\n    )\n  }\n}",
+          "component": "DropdownMenu",
+          "package": "androidx.compose.material3"
+        },
+        "flutter": {
+          "template": "PopupMenuButton<String>(\n  itemBuilder: (BuildContext context) => [\n    {{items.map(item => PopupMenuItem<String>(\n      value: '{{item.value}}',\n      child: Text('{{item.label}}'),\n    ))}}\n  ],\n  onSelected: (String value) { {{onSelected}} },\n)",
+          "component": "PopupMenuButton",
+          "package": "material"
+        },
+        "vue": {
+          "template": "<v-menu>\n  <template v-slot:activator='{ props }'>\n    <v-btn v-bind='props'>{{activatorText}}</v-btn>\n  </template>\n  <v-list>\n    <v-list-item v-for='item in {{items}}' :key='item.value' @click='{{item.onClick}}'>\n      <v-list-item-title>{{item.label}}</v-list-item-title>\n    </v-list-item>\n  </v-list>\n</v-menu>",
+          "component": "v-menu",
+          "package": "vuetify"
+        }
+      },
+      "propsMapping": {},
+      "accessibility": {
+        "role": "menu",
+        "ariaLabel": "Menu options"
+      },
+      "specifications": {
+        "dimensions": {
+          "default": {
+            "minWidth": "112px",
+            "maxWidth": "280px",
+            "itemHeight": "48px",
+            "padding": "8px 0"
+          }
+        },
+        "shape": {
+          "cornerRadius": "4px",
+          "type": "rounded"
+        }
+      }
+    },
+    "NavigationBar": {
+      "name": "NavigationBar",
+      "category": "Navigation",
+      "description": "Navigation bars offer a persistent and convenient way to switch between primary destinations in an app.",
+      "variants": [
+        {
+          "name": "Default",
+          "type": "standard",
+          "description": "Standard navigation bar",
+          "defaultState": true
+        }
+      ],
+      "designTokens": {
+        "colors": {
+          "background": {
+            "token": "M3/sys/light/surface",
+            "value": {
+              "r": 1,
+              "g": 1,
+              "b": 1,
+              "a": 1
+            },
+            "hex": "#FFFFFF"
+          },
+          "activeIcon": {
+            "token": "M3/sys/light/on-secondary-container",
+            "value": {
+              "r": 0.11,
+              "g": 0.11,
+              "b": 0.19,
+              "a": 1
+            },
+            "hex": "#1D1B20"
+          },
+          "inactiveIcon": {
+            "token": "M3/sys/light/on-surface-variant",
+            "value": {
+              "r": 0.29,
+              "g": 0.26,
+              "b": 0.31,
+              "a": 1
+            },
+            "hex": "#49454F"
+          },
+          "indicator": {
+            "token": "M3/sys/light/secondary-container",
+            "value": {
+              "r": 0.9,
+              "g": 0.87,
+              "b": 1,
+              "a": 1
+            },
+            "hex": "#E8DEF8"
+          }
+        }
+      },
+      "templates": {
+        "web": {
+          "template": "<nav className='mdc-navigation-bar' role='navigation'>\n  {{items.map(item => (\n    <button className='mdc-navigation-bar__item {{item.active ? \"active\" : \"\"}}' key={{item.id}}>\n      <span className='mdc-navigation-bar__icon'>{{item.icon}}</span>\n      <span className='mdc-navigation-bar__label'>{{item.label}}</span>\n    </button>\n  ))}}\n</nav>",
+          "element": "nav",
+          "classes": [
+            "mdc-navigation-bar",
+            "m3-navigation-bar"
+          ]
+        },
+        "react": {
+          "template": "<BottomNavigation\n  value={{value}}\n  onChange={{onChange}}\n>\n  {{items.map(item => (\n    <BottomNavigationAction\n      key={{item.value}}\n      label={{item.label}}\n      icon={{item.icon}}\n      value={{item.value}}\n    />\n  ))}}\n</BottomNavigation>",
+          "component": "BottomNavigation",
+          "package": "@mui/material"
+        },
+        "android": {
+          "template": "NavigationBar {\n  items.forEach { item ->\n    NavigationBarItem(\n      icon = { Icon({{item.icon}}, contentDescription = null) },\n      label = { Text({{item.label}}) },\n      selected = selectedItem == item,\n      onClick = { {{onItemClick}}(item) }\n    )\n  }\n}",
+          "component": "NavigationBar",
+          "package": "androidx.compose.material3"
+        },
+        "flutter": {
+          "template": "NavigationBar(\n  selectedIndex: {{selectedIndex}},\n  onDestinationSelected: (int index) { {{onDestinationSelected}} },\n  destinations: [\n    {{items.map(item => NavigationDestination(\n      icon: Icon({{item.icon}}),\n      label: '{{item.label}}',\n    ))}}\n  ],\n)",
+          "component": "NavigationBar",
+          "package": "material"
+        },
+        "vue": {
+          "template": "<v-bottom-navigation v-model='{{model}}'>\n  <v-btn v-for='item in {{items}}' :key='item.value' :value='item.value'>\n    <v-icon>{{item.icon}}</v-icon>\n    <span>{{item.label}}</span>\n  </v-btn>\n</v-bottom-navigation>",
+          "component": "v-bottom-navigation",
+          "package": "vuetify"
+        }
+      },
+      "propsMapping": {},
+      "accessibility": {
+        "role": "navigation",
+        "ariaLabel": "Primary navigation"
+      },
+      "specifications": {
+        "dimensions": {
+          "default": {
+            "height": "80px",
+            "itemWidth": "auto",
+            "maxItems": 5
+          }
+        },
+        "shape": {
+          "cornerRadius": "0px",
+          "type": "rectangular"
+        }
+      }
+    },
+    "RadioButton": {
+      "name": "RadioButton",
+      "category": "Selection",
+      "description": "Radio buttons allow users to select one option from a set. Use radio buttons when only one choice is allowed.",
+      "variants": [
+        {
+          "name": "Default",
+          "type": "standard",
+          "description": "Standard radio button",
+          "defaultState": true
+        }
+      ],
+      "designTokens": {
+        "colors": {
+          "selected": {
+            "outer": {
+              "token": "M3/sys/light/primary",
+              "value": {
+                "r": 0.4,
+                "g": 0.31,
+                "b": 0.64,
+                "a": 1
+              },
+              "hex": "#6750A4"
+            },
+            "inner": {
+              "token": "M3/sys/light/primary",
+              "value": {
+                "r": 0.4,
+                "g": 0.31,
+                "b": 0.64,
+                "a": 1
+              },
+              "hex": "#6750A4"
+            }
+          },
+          "unselected": {
+            "border": {
+              "token": "M3/sys/light/on-surface-variant",
+              "value": {
+                "r": 0.29,
+                "g": 0.26,
+                "b": 0.31,
+                "a": 1
+              },
+              "hex": "#49454F"
+            }
+          }
+        }
+      },
+      "templates": {
+        "web": {
+          "template": "<div className='mdc-radio'>\n  <input type='radio' className='mdc-radio__native-control' name='{{name}}' value='{{value}}' checked={{checked}} />\n  <div className='mdc-radio__background'>\n    <div className='mdc-radio__outer-circle'></div>\n    <div className='mdc-radio__inner-circle'></div>\n  </div>\n</div>",
+          "element": "input",
+          "classes": [
+            "mdc-radio",
+            "m3-radio"
+          ]
+        },
+        "react": {
+          "template": "<Radio\n  checked={{checked}}\n  onChange={{onChange}}\n  value='{{value}}'\n  name='{{name}}'\n  inputProps={{ 'aria-label': '{{ariaLabel}}' }}\n/>",
+          "component": "Radio",
+          "package": "@mui/material"
+        },
+        "android": {
+          "template": "RadioButton(\n  selected = {{selected}},\n  onClick = { {{onClick}} }\n)",
+          "component": "RadioButton",
+          "package": "androidx.compose.material3"
+        },
+        "flutter": {
+          "template": "Radio(\n  value: {{value}},\n  groupValue: {{groupValue}},\n  onChanged: (value) { {{onChanged}} },\n)",
+          "component": "Radio",
+          "package": "material"
+        },
+        "vue": {
+          "template": "<v-radio\n  v-model='{{model}}'\n  :value='{{value}}'\n  :label='{{label}}'\n/>",
+          "component": "v-radio",
+          "package": "vuetify"
+        }
+      },
+      "propsMapping": {},
+      "accessibility": {
+        "role": "radio",
+        "ariaLabel": "Radio button option"
+      },
+      "specifications": {
+        "dimensions": {
+          "default": {
+            "width": "20px",
+            "height": "20px",
+            "dotSize": "10px"
+          }
+        },
+        "shape": {
+          "type": "circle"
+        }
+      }
+    },
+    "Slider": {
+      "name": "Slider",
+      "category": "Input",
+      "description": "Sliders allow users to make selections from a range of values.",
+      "variants": [
+        {
+          "name": "Continuous",
+          "type": "continuous",
+          "description": "Slider for selecting from a continuous range",
+          "defaultState": true
+        },
+        {
+          "name": "Discrete",
+          "type": "discrete",
+          "description": "Slider with specific step values",
+          "defaultState": false
+        },
+        {
+          "name": "Range",
+          "type": "range",
+          "description": "Slider for selecting a range between two values",
+          "defaultState": false
+        }
+      ],
+      "designTokens": {
+        "colors": {
+          "active": {
+            "track": {
+              "token": "M3/sys/light/primary",
+              "value": {
+                "r": 0.4,
+                "g": 0.31,
+                "b": 0.64,
+                "a": 1
+              },
+              "hex": "#6750A4"
+            },
+            "thumb": {
+              "token": "M3/sys/light/primary",
+              "value": {
+                "r": 0.4,
+                "g": 0.31,
+                "b": 0.64,
+                "a": 1
+              },
+              "hex": "#6750A4"
+            }
+          },
+          "inactive": {
+            "track": {
+              "token": "M3/sys/light/surface-variant",
+              "value": {
+                "r": 0.9,
+                "g": 0.87,
+                "b": 0.93,
+                "a": 1
+              },
+              "hex": "#E6DFE9"
+            }
+          }
+        }
+      },
+      "templates": {
+        "web": {
+          "template": "<div className='mdc-slider'>\n  <input type='range' className='mdc-slider__input' min='{{min}}' max='{{max}}' value='{{value}}' step='{{step}}' />\n  <div className='mdc-slider__track'>\n    <div className='mdc-slider__track--active'></div>\n    <div className='mdc-slider__track--inactive'></div>\n  </div>\n  <div className='mdc-slider__thumb'></div>\n</div>",
+          "element": "input",
+          "classes": [
+            "mdc-slider",
+            "m3-slider"
+          ]
+        },
+        "react": {
+          "template": "<Slider\n  value={{value}}\n  onChange={{onChange}}\n  min={{min}}\n  max={{max}}\n  step={{step}}\n  valueLabelDisplay='{{valueLabelDisplay}}'\n/>",
+          "component": "Slider",
+          "package": "@mui/material"
+        },
+        "android": {
+          "template": "Slider(\n  value = {{value}},\n  onValueChange = { {{onValueChange}} },\n  valueRange = {{min}}f..{{max}}f,\n  steps = {{steps}}\n)",
+          "component": "Slider",
+          "package": "androidx.compose.material3"
+        },
+        "flutter": {
+          "template": "Slider(\n  value: {{value}},\n  min: {{min}},\n  max: {{max}},\n  divisions: {{divisions}},\n  onChanged: (double value) { {{onChanged}} },\n)",
+          "component": "Slider",
+          "package": "material"
+        },
+        "vue": {
+          "template": "<v-slider\n  v-model='{{model}}'\n  :min='{{min}}'\n  :max='{{max}}'\n  :step='{{step}}'\n/>",
+          "component": "v-slider",
+          "package": "vuetify"
+        }
+      },
+      "propsMapping": {},
+      "accessibility": {
+        "role": "slider",
+        "ariaLabel": "Slider label"
+      },
+      "specifications": {
+        "dimensions": {
+          "default": {
+            "trackHeight": "4px",
+            "thumbSize": "20px",
+            "minWidth": "200px"
+          }
+        },
+        "shape": {
+          "trackRadius": "2px",
+          "thumbRadius": "10px",
+          "type": "rounded"
+        }
+      }
+    },
+    "Snackbar": {
+      "name": "Snackbar",
+      "category": "Feedback",
+      "description": "Snackbars provide brief messages about app processes at the bottom of the screen.",
+      "variants": [
+        {
+          "name": "Default",
+          "type": "standard",
+          "description": "Standard snackbar with message",
+          "defaultState": true
+        },
+        {
+          "name": "Action",
+          "type": "action",
+          "description": "Snackbar with action button",
+          "defaultState": false
+        }
+      ],
+      "designTokens": {
+        "colors": {
+          "background": {
+            "token": "M3/sys/light/inverse-surface",
+            "value": {
+              "r": 0.19,
+              "g": 0.19,
+              "b": 0.2,
+              "a": 1
+            },
+            "hex": "#313033"
+          },
+          "text": {
+            "token": "M3/sys/light/inverse-on-surface",
+            "value": {
+              "r": 0.95,
+              "g": 0.94,
+              "b": 0.96,
+              "a": 1
+            },
+            "hex": "#F2F0F4"
+          },
+          "action": {
+            "token": "M3/sys/light/inverse-primary",
+            "value": {
+              "r": 0.82,
+              "g": 0.71,
+              "b": 1,
+              "a": 1
+            },
+            "hex": "#D0BCFF"
+          }
+        }
+      },
+      "templates": {
+        "web": {
+          "template": "<div className='mdc-snackbar' role='status' aria-live='polite'>\n  <div className='mdc-snackbar__surface'>\n    <div className='mdc-snackbar__label'>{{message}}</div>\n    {{action && <div className='mdc-snackbar__actions'>\n      <button className='mdc-button'>{{action}}</button>\n    </div>}}\n  </div>\n</div>",
+          "element": "div",
+          "classes": [
+            "mdc-snackbar",
+            "m3-snackbar"
+          ]
+        },
+        "react": {
+          "template": "<Snackbar\n  open={{open}}\n  autoHideDuration={{autoHideDuration}}\n  onClose={{onClose}}\n  message='{{message}}'\n  action={{action}}\n/>",
+          "component": "Snackbar",
+          "package": "@mui/material"
+        },
+        "android": {
+          "template": "Snackbar(\n  action = {{action}},\n  dismissAction = {{dismissAction}}\n) {\n  Text(\"{{message}}\")\n}",
+          "component": "Snackbar",
+          "package": "androidx.compose.material3"
+        },
+        "flutter": {
+          "template": "SnackBar(\n  content: Text('{{message}}'),\n  action: SnackBarAction(\n    label: '{{actionLabel}}',\n    onPressed: {{onPressed}},\n  ),\n)",
+          "component": "SnackBar",
+          "package": "material"
+        },
+        "vue": {
+          "template": "<v-snackbar\n  v-model='{{model}}'\n  :timeout='{{timeout}}'\n>\n  {{message}}\n  <template v-slot:actions>\n    <v-btn @click='{{onClick}}'>{{actionLabel}}</v-btn>\n  </template>\n</v-snackbar>",
+          "component": "v-snackbar",
+          "package": "vuetify"
+        }
+      },
+      "propsMapping": {},
+      "accessibility": {
+        "role": "status",
+        "ariaLabel": "Notification message"
+      },
+      "specifications": {
+        "dimensions": {
+          "mobile": {
+            "minWidth": "288px",
+            "maxWidth": "560px",
+            "height": "48px",
+            "padding": "14px 16px"
+          },
+          "desktop": {
+            "minWidth": "344px",
+            "maxWidth": "672px"
+          }
+        },
+        "shape": {
+          "cornerRadius": "4px",
+          "type": "rounded"
+        }
+      }
+    },
+    "Switch": {
+      "name": "Switch",
+      "category": "Selection",
+      "description": "Switches toggle the state of a single item on or off.",
+      "variants": [
+        {
+          "name": "Default",
+          "type": "standard",
+          "description": "Standard switch toggle",
+          "defaultState": true
+        }
+      ],
+      "designTokens": {
+        "colors": {
+          "on": {
+            "track": {
+              "token": "M3/sys/light/primary",
+              "value": {
+                "r": 0.4,
+                "g": 0.31,
+                "b": 0.64,
+                "a": 1
+              },
+              "hex": "#6750A4"
+            },
+            "thumb": {
+              "token": "M3/sys/light/on-primary",
+              "value": {
+                "r": 1,
+                "g": 1,
+                "b": 1,
+                "a": 1
+              },
+              "hex": "#FFFFFF"
+            }
+          },
+          "off": {
+            "track": {
+              "token": "M3/sys/light/surface-variant",
+              "value": {
+                "r": 0.9,
+                "g": 0.87,
+                "b": 0.93,
+                "a": 1
+              },
+              "hex": "#E6DFE9"
+            },
+            "thumb": {
+              "token": "M3/sys/light/outline",
+              "value": {
+                "r": 0.46,
+                "g": 0.44,
+                "b": 0.5,
+                "a": 1
+              },
+              "hex": "#757075"
+            }
+          }
+        }
+      },
+      "templates": {
+        "web": {
+          "template": "<div className='mdc-switch'>\n  <input type='checkbox' className='mdc-switch__native-control' role='switch' checked={{checked}} />\n  <div className='mdc-switch__track'></div>\n  <div className='mdc-switch__thumb'></div>\n</div>",
+          "element": "input",
+          "classes": [
+            "mdc-switch",
+            "m3-switch"
+          ]
+        },
+        "react": {
+          "template": "<Switch\n  checked={{checked}}\n  onChange={{onChange}}\n  inputProps={{ 'aria-label': '{{ariaLabel}}' }}\n/>",
+          "component": "Switch",
+          "package": "@mui/material"
+        },
+        "android": {
+          "template": "Switch(\n  checked = {{checked}},\n  onCheckedChange = { {{onCheckedChange}} }\n)",
+          "component": "Switch",
+          "package": "androidx.compose.material3"
+        },
+        "flutter": {
+          "template": "Switch(\n  value: {{value}},\n  onChanged: (bool value) { {{onChanged}} },\n)",
+          "component": "Switch",
+          "package": "material"
+        },
+        "vue": {
+          "template": "<v-switch\n  v-model='{{model}}'\n  :label='{{label}}'\n/>",
+          "component": "v-switch",
+          "package": "vuetify"
+        }
+      },
+      "propsMapping": {},
+      "accessibility": {
+        "role": "switch",
+        "ariaLabel": "Toggle switch"
+      },
+      "specifications": {
+        "dimensions": {
+          "default": {
+            "width": "52px",
+            "height": "32px",
+            "thumbSize": "16px"
+          }
+        },
+        "shape": {
+          "trackRadius": "16px",
+          "thumbRadius": "8px",
+          "type": "rounded"
+        }
+      }
+    },
+    "Tabs": {
+      "name": "Tabs",
+      "category": "Navigation",
+      "description": "Tabs organize content across different screens, data sets, and other interactions.",
+      "variants": [
+        {
+          "name": "Primary",
+          "type": "primary",
+          "description": "Standard primary tabs",
+          "defaultState": true
+        },
+        {
+          "name": "Secondary",
+          "type": "secondary",
+          "description": "Secondary tabs for nested navigation",
+          "defaultState": false
+        }
+      ],
+      "designTokens": {
+        "colors": {
+          "activeLabel": {
+            "token": "M3/sys/light/primary",
+            "value": {
+              "r": 0.4,
+              "g": 0.31,
+              "b": 0.64,
+              "a": 1
+            },
+            "hex": "#6750A4"
+          },
+          "inactiveLabel": {
+            "token": "M3/sys/light/on-surface-variant",
+            "value": {
+              "r": 0.29,
+              "g": 0.26,
+              "b": 0.31,
+              "a": 1
+            },
+            "hex": "#49454F"
+          },
+          "indicator": {
+            "token": "M3/sys/light/primary",
+            "value": {
+              "r": 0.4,
+              "g": 0.31,
+              "b": 0.64,
+              "a": 1
+            },
+            "hex": "#6750A4"
+          },
+          "divider": {
+            "token": "M3/sys/light/outline",
+            "value": {
+              "r": 0.46,
+              "g": 0.44,
+              "b": 0.5,
+              "a": 1
+            },
+            "hex": "#757075"
+          }
+        }
+      },
+      "templates": {
+        "web": {
+          "template": "<div className='mdc-tab-bar' role='tablist'>\n  {{tabs.map((tab, index) => (\n    <button\n      className='mdc-tab {{tab.active ? \"mdc-tab--active\" : \"\"}}'\n      role='tab'\n      aria-selected={{tab.active}}\n      key={{index}}\n    >\n      {{tab.icon && <span className='mdc-tab__icon'>{{tab.icon}}</span>}}\n      <span className='mdc-tab__text-label'>{{tab.label}}</span>\n      <span className='mdc-tab-indicator'>\n        <span className='mdc-tab-indicator__content'></span>\n      </span>\n    </button>\n  ))}}\n</div>",
+          "element": "div",
+          "classes": [
+            "mdc-tab-bar",
+            "m3-tab-bar"
+          ]
+        },
+        "react": {
+          "template": "<Tabs value={{value}} onChange={{onChange}}>\n  {{tabs.map((tab, index) => (\n    <Tab\n      key={{index}}\n      label={{tab.label}}\n      icon={{tab.icon}}\n      value={{tab.value}}\n    />\n  ))}}\n</Tabs>",
+          "component": "Tabs",
+          "package": "@mui/material"
+        },
+        "android": {
+          "template": "TabRow(selectedTabIndex = {{selectedIndex}}) {\n  tabs.forEachIndexed { index, tab ->\n    Tab(\n      selected = selectedIndex == index,\n      onClick = { {{onTabClick}}(index) },\n      text = { Text({{tab.label}}) },\n      icon = {{tab.icon}}\n    )\n  }\n}",
+          "component": "TabRow",
+          "package": "androidx.compose.material3"
+        },
+        "flutter": {
+          "template": "TabBar(\n  controller: {{controller}},\n  tabs: [\n    {{tabs.map(tab => Tab(\n      text: '{{tab.label}}',\n      icon: Icon({{tab.icon}}),\n    ))}}\n  ],\n)",
+          "component": "TabBar",
+          "package": "material"
+        },
+        "vue": {
+          "template": "<v-tabs v-model='{{model}}'>\n  <v-tab v-for='tab in {{tabs}}' :key='tab.value' :value='tab.value'>\n    <v-icon v-if='tab.icon'>{{tab.icon}}</v-icon>\n    {{tab.label}}\n  </v-tab>\n</v-tabs>",
+          "component": "v-tabs",
+          "package": "vuetify"
+        }
+      },
+      "propsMapping": {},
+      "accessibility": {
+        "role": "tablist",
+        "ariaLabel": "Content tabs"
+      },
+      "specifications": {
+        "dimensions": {
+          "default": {
+            "height": "48px",
+            "minTabWidth": "90px",
+            "maxTabWidth": "360px"
+          }
+        },
+        "shape": {
+          "indicatorHeight": "3px",
+          "type": "rectangular"
+        }
+      }
+    },
+    "TextField": {
+      "name": "TextField",
+      "category": "Input",
+      "description": "Text fields let users enter and edit text. They typically appear in forms and dialogs.",
       "variants": [
         {
           "name": "Filled",
           "type": "filled",
-          "description": "Card with solid background color",
+          "description": "Text field with filled background",
           "defaultState": true
-        },
-        {
-          "name": "Elevated",
-          "type": "elevated",
-          "description": "Card with elevation shadow"
         },
         {
           "name": "Outlined",
           "type": "outlined",
-          "description": "Card with border and no fill"
+          "description": "Text field with border outline",
+          "defaultState": false
         }
       ],
-      "design_tokens": {
-        "background": "M3/sys/light/surface-variant",
-        "elevatedBackground": "M3/sys/light/surface",
-        "border": "M3/sys/light/outline"
+      "designTokens": {
+        "colors": {
+          "filled": {
+            "background": {
+              "token": "M3/sys/light/surface-variant",
+              "value": {
+                "r": 0.9,
+                "g": 0.87,
+                "b": 0.93,
+                "a": 1
+              },
+              "hex": "#E6DFE9"
+            },
+            "text": {
+              "token": "M3/sys/light/on-surface",
+              "value": {
+                "r": 0.11,
+                "g": 0.11,
+                "b": 0.13,
+                "a": 1
+              },
+              "hex": "#1C1B1F"
+            },
+            "label": {
+              "token": "M3/sys/light/on-surface-variant",
+              "value": {
+                "r": 0.29,
+                "g": 0.26,
+                "b": 0.31,
+                "a": 1
+              },
+              "hex": "#49454F"
+            }
+          },
+          "outlined": {
+            "border": {
+              "token": "M3/sys/light/outline",
+              "value": {
+                "r": 0.46,
+                "g": 0.44,
+                "b": 0.5,
+                "a": 1
+              },
+              "hex": "#757075"
+            }
+          },
+          "focus": {
+            "border": {
+              "token": "M3/sys/light/primary",
+              "value": {
+                "r": 0.4,
+                "g": 0.31,
+                "b": 0.64,
+                "a": 1
+              },
+              "hex": "#6750A4"
+            }
+          }
+        }
       },
-      "platform_implementations": {
+      "templates": {
         "web": {
-          "element": "div",
-          "classes": ["mdc-card", "m3-card"],
-          "template": "<div className='{{styles}} mdc-card m3-card'>\n  {{media && <div className='mdc-card__media'>{{media}}</div>}}\n  <div className='mdc-card__content'>\n    {{title && <h2 className='mdc-card__title'>{{title}}</h2>}}\n    <p className='mdc-card__body'>{{body}}</p>\n  </div>\n  {{actions && <div className='mdc-card__actions'>{{actions}}</div>}}\n</div>"
+          "template": "<div className='mdc-text-field {{variant}}'>\n  <input type='{{type}}' className='mdc-text-field__input' id='{{id}}' placeholder='{{placeholder}}' />\n  <label className='mdc-text-field__label' for='{{id}}'>{{label}}</label>\n  {{helperText && <div className='mdc-text-field-helper-text'>{{helperText}}</div>}}\n</div>",
+          "element": "input",
+          "classes": [
+            "mdc-text-field",
+            "m3-text-field"
+          ]
         },
         "react": {
-          "component": "Card",
-          "package": "@mui/material",
-          "template": "<Card variant='{{variant}}' className='{{styles}}'>\n  {{media && <CardMedia component='img' image={{image}} alt={{alt}} />}}\n  <CardContent>\n    {{title && <Typography variant='h5'>{{title}}</Typography>}}\n    <Typography variant='body2'>{{body}}</Typography>\n  </CardContent>\n  {{actions && <CardActions>{{actions}}</CardActions>}}\n</Card>"
+          "template": "<TextField\n  variant='{{variant}}'\n  label='{{label}}'\n  placeholder='{{placeholder}}'\n  helperText='{{helperText}}'\n  error={{error}}\n  fullWidth={{fullWidth}}\n/>",
+          "component": "TextField",
+          "package": "@mui/material"
         },
         "android": {
-          "component": "Card",
-          "package": "androidx.compose.material3",
-          "template": "Card(\n  modifier = Modifier{{modifier}},\n  elevation = CardDefaults.cardElevation(defaultElevation = {{elevation}}.dp)\n) {\n  Column(modifier = Modifier.padding(16.dp)) {\n    {{content}}\n  }\n}"
+          "template": "TextField(\n  value = {{value}},\n  onValueChange = { {{onValueChange}} },\n  label = { Text(\"{{label}}\") },\n  placeholder = { Text(\"{{placeholder}}\") },\n  supportingText = { Text(\"{{helperText}}\") },\n  isError = {{isError}}\n)",
+          "component": "TextField / OutlinedTextField",
+          "package": "androidx.compose.material3"
         },
         "flutter": {
-          "component": "Card",
-          "package": "material",
-          "template": "Card(\n  elevation: {{elevation}},\n  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),\n  child: Padding(\n    padding: EdgeInsets.all(16),\n    child: Column(\n      children: [{{content}}],\n    ),\n  ),\n)"
+          "template": "TextField(\n  decoration: InputDecoration(\n    labelText: '{{label}}',\n    hintText: '{{placeholder}}',\n    helperText: '{{helperText}}',\n    border: OutlineInputBorder(),\n  ),\n  onChanged: (value) { {{onChanged}} },\n)",
+          "component": "TextField",
+          "package": "material"
         },
         "vue": {
-          "component": "v-card",
-          "package": "vuetify",
-          "template": "<v-card :variant='{{variant}}' :elevation='{{elevation}}'>\n  <v-img v-if='{{image}}' :src='{{image}}' />\n  <v-card-title>{{title}}</v-card-title>\n  <v-card-text>{{body}}</v-card-text>\n  <v-card-actions v-if='{{actions}}'>{{actions}}</v-card-actions>\n</v-card>"
+          "template": "<v-text-field\n  v-model='{{model}}'\n  :label='{{label}}'\n  :placeholder='{{placeholder}}'\n  :hint='{{helperText}}'\n  :variant='{{variant}}'\n  :error='{{error}}'\n/>",
+          "component": "v-text-field",
+          "package": "vuetify"
+        }
+      },
+      "propsMapping": {},
+      "accessibility": {
+        "role": "textbox",
+        "ariaLabel": "Input field label"
+      },
+      "specifications": {
+        "dimensions": {
+          "default": {
+            "height": "56px",
+            "minWidth": "200px",
+            "padding": "16px"
+          }
+        },
+        "shape": {
+          "cornerRadius": "4px",
+          "type": "rounded"
         }
       }
     }

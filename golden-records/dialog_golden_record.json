@@ -1,0 +1,173 @@
+{
+  "knowledgeBase": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-11-12T06:30:00Z",
+    "source": {
+      "figmaFileId": "O9dL51Ri3LD8yURGPvtiuy",
+      "figmaFileName": "Material 3 Design Kit (Community)",
+      "figmaVersion": "2285238729357478546"
+    }
+  },
+  "component": {
+    "name": "Dialog",
+    "category": "Feedback",
+    "designSystem": "Material Design 3",
+    "status": "stable",
+    "description": "Dialogs inform users about a task and can contain critical information, require decisions, or involve multiple tasks.",
+
+    "specifications": {
+      "dimensions": {
+        "default": {
+          "minWidth": "280px",
+          "maxWidth": "560px",
+          "padding": "24px"
+        }
+      },
+      "shape": {
+        "cornerRadius": "28px",
+        "type": "rounded"
+      },
+      "typography": {
+        "title": {
+          "fontFamily": "Roboto",
+          "fontSize": "24px",
+          "fontWeight": 400,
+          "lineHeight": "32px"
+        },
+        "body": {
+          "fontFamily": "Roboto",
+          "fontSize": "14px",
+          "fontWeight": 400,
+          "lineHeight": "20px"
+        }
+      },
+      "spacing": {
+        "padding": "24px",
+        "titleGap": "16px",
+        "actionGap": "8px"
+      },
+      "elevation": {
+        "default": "3"
+      }
+    },
+
+    "variants": [
+      {
+        "name": "Basic",
+        "type": "basic",
+        "description": "Standard dialog with title and actions",
+        "defaultState": true
+      },
+      {
+        "name": "Full Screen",
+        "type": "fullscreen",
+        "description": "Dialog that takes up the entire screen"
+      }
+    ],
+
+    "designTokens": {
+      "colors": {
+        "background": {
+          "token": "M3/sys/light/surface",
+          "value": { "r": 1.0, "g": 1.0, "b": 1.0, "a": 1.0 },
+          "hex": "#FFFFFF"
+        },
+        "text": {
+          "token": "M3/sys/light/on-surface",
+          "value": { "r": 0.11, "g": 0.11, "b": 0.13, "a": 1.0 },
+          "hex": "#1C1B1F"
+        },
+        "scrim": {
+          "token": "M3/sys/light/scrim",
+          "value": { "r": 0.0, "g": 0.0, "b": 0.0, "a": 0.32 },
+          "hex": "#000000"
+        }
+      },
+      "elevation": {
+        "shadow": {
+          "token": "M3/Elevation Light/3",
+          "value": "0px 5px 5px rgba(0, 0, 0, 0.3), 0px 8px 10px rgba(0, 0, 0, 0.15)"
+        }
+      }
+    },
+
+    "accessibility": {
+      "role": "dialog",
+      "ariaLabel": "Dialog title",
+      "ariaModal": true,
+      "keyboardNavigation": {
+        "escapeToClose": true,
+        "trapFocus": true
+      },
+      "screenReaderSupport": {
+        "announceOpen": true,
+        "announceTitle": true
+      },
+      "contrastRequirements": {
+        "minimum": "4.5:1",
+        "standard": "WCAG AA"
+      }
+    },
+
+    "platformImplementations": {
+      "web": {
+        "element": "dialog",
+        "classes": ["mdc-dialog", "m3-dialog"],
+        "template": "<dialog className='mdc-dialog m3-dialog' role='dialog' aria-modal='true'>\n  <div className='mdc-dialog__container'>\n    <div className='mdc-dialog__surface'>\n      <h2 className='mdc-dialog__title'>{{title}}</h2>\n      <div className='mdc-dialog__content'>{{content}}</div>\n      <div className='mdc-dialog__actions'>{{actions}}</div>\n    </div>\n  </div>\n  <div className='mdc-dialog__scrim'></div>\n</dialog>"
+      },
+      "react": {
+        "component": "Dialog",
+        "package": "@mui/material",
+        "template": "<Dialog open={{open}} onClose={{onClose}}>\n  <DialogTitle>{{title}}</DialogTitle>\n  <DialogContent>\n    {{content}}\n  </DialogContent>\n  <DialogActions>\n    {{actions}}\n  </DialogActions>\n</Dialog>"
+      },
+      "android": {
+        "component": "AlertDialog",
+        "package": "androidx.compose.material3",
+        "template": "AlertDialog(\n  onDismissRequest = { {{onDismiss}} },\n  title = { Text(\"{{title}}\") },\n  text = { Text(\"{{content}}\") },\n  confirmButton = { {{confirmButton}} },\n  dismissButton = { {{dismissButton}} }\n)"
+      },
+      "flutter": {
+        "component": "AlertDialog",
+        "package": "material",
+        "template": "AlertDialog(\n  title: Text('{{title}}'),\n  content: Text('{{content}}'),\n  actions: [\n    {{actions}}\n  ],\n)"
+      },
+      "vue": {
+        "component": "v-dialog",
+        "package": "vuetify",
+        "template": "<v-dialog v-model='{{model}}' max-width='560'>\n  <v-card>\n    <v-card-title>{{title}}</v-card-title>\n    <v-card-text>{{content}}</v-card-text>\n    <v-card-actions>{{actions}}</v-card-actions>\n  </v-card>\n</v-dialog>"
+      }
+    },
+
+    "usageGuidelines": {
+      "when": [
+        "Requiring user decisions or confirmations",
+        "Displaying critical information",
+        "Breaking complex tasks into smaller steps",
+        "Preventing accidental actions with confirmations"
+      ],
+      "whenNot": [
+        "For non-critical notifications (use Snackbar)",
+        "For large amounts of content (consider full page)",
+        "Interrupting user workflow unnecessarily"
+      ],
+      "bestPractices": [
+        "Keep dialog content focused and concise",
+        "Provide clear action buttons",
+        "Make dialogs dismissible",
+        "Use sparingly to avoid interrupting users",
+        "Ensure dialogs are accessible via keyboard"
+      ]
+    },
+
+    "relatedComponents": [
+      "Snackbar",
+      "BottomSheet",
+      "Modal",
+      "Alert"
+    ],
+
+    "references": {
+      "materialDesign": "https://m3.material.io/components/dialogs",
+      "figma": "https://www.figma.com/file/O9dL51Ri3LD8yURGPvtiuy"
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "knowledgeBase": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-11-12T06:30:00Z",
+    "source": {
+      "figmaFileId": "O9dL51Ri3LD8yURGPvtiuy",
+      "figmaFileName": "Material 3 Design Kit (Community)",
+      "figmaVersion": "2285238729357478546"
+    }
+  },
+  "component": {
+    "name": "NavigationBar",
+    "category": "Navigation",
+    "designSystem": "Material Design 3",
+    "status": "stable",
+    "description": "Navigation bars offer a persistent and convenient way to switch between primary destinations in an app.",
+
+    "specifications": {
+      "dimensions": {
+        "default": {
+          "height": "80px",
+          "itemWidth": "auto",
+          "maxItems": 5
+        }
+      },
+      "shape": {
+        "cornerRadius": "0px",
+        "type": "rectangular"
+      },
+      "typography": {
+        "label": {
+          "fontFamily": "Roboto",
+          "fontSize": "12px",
+          "fontWeight": 500,
+          "lineHeight": "16px"
+        }
+      },
+      "spacing": {
+        "itemPadding": "12px 16px",
+        "iconLabelGap": "4px"
+      }
+    },
+
+    "variants": [
+      {
+        "name": "Default",
+        "type": "standard",
+        "description": "Standard navigation bar",
+        "defaultState": true
+      }
+    ],
+
+    "designTokens": {
+      "colors": {
+        "background": {
+          "token": "M3/sys/light/surface",
+          "value": { "r": 1.0, "g": 1.0, "b": 1.0, "a": 1.0 },
+          "hex": "#FFFFFF"
+        },
+        "activeIcon": {
+          "token": "M3/sys/light/on-secondary-container",
+          "value": { "r": 0.11, "g": 0.11, "b": 0.19, "a": 1.0 },
+          "hex": "#1D1B20"
+        },
+        "inactiveIcon": {
+          "token": "M3/sys/light/on-surface-variant",
+          "value": { "r": 0.29, "g": 0.26, "b": 0.31, "a": 1.0 },
+          "hex": "#49454F"
+        },
+        "indicator": {
+          "token": "M3/sys/light/secondary-container",
+          "value": { "r": 0.90, "g": 0.87, "b": 1.0, "a": 1.0 },
+          "hex": "#E8DEF8"
+        }
+      }
+    },
+
+    "accessibility": {
+      "role": "navigation",
+      "ariaLabel": "Primary navigation",
+      "keyboardNavigation": {
+        "focusable": true,
+        "arrowKeys": true,
+        "tabKey": true
+      },
+      "screenReaderSupport": {
+        "announceActive": true,
+        "announceLabel": true
+      },
+      "contrastRequirements": {
+        "minimum": "4.5:1",
+        "standard": "WCAG AA"
+      }
+    },
+
+    "platformImplementations": {
+      "web": {
+        "element": "nav",
+        "classes": ["mdc-navigation-bar", "m3-navigation-bar"],
+        "template": "<nav className='mdc-navigation-bar' role='navigation'>\n  {{items.map(item => (\n    <button className='mdc-navigation-bar__item {{item.active ? \"active\" : \"\"}}' key={{item.id}}>\n      <span className='mdc-navigation-bar__icon'>{{item.icon}}</span>\n      <span className='mdc-navigation-bar__label'>{{item.label}}</span>\n    </button>\n  ))}}\n</nav>"
+      },
+      "react": {
+        "component": "BottomNavigation",
+        "package": "@mui/material",
+        "template": "<BottomNavigation\n  value={{value}}\n  onChange={{onChange}}\n>\n  {{items.map(item => (\n    <BottomNavigationAction\n      key={{item.value}}\n      label={{item.label}}\n      icon={{item.icon}}\n      value={{item.value}}\n    />\n  ))}}\n</BottomNavigation>"
+      },
+      "android": {
+        "component": "NavigationBar",
+        "package": "androidx.compose.material3",
+        "template": "NavigationBar {\n  items.forEach { item ->\n    NavigationBarItem(\n      icon = { Icon({{item.icon}}, contentDescription = null) },\n      label = { Text({{item.label}}) },\n      selected = selectedItem == item,\n      onClick = { {{onItemClick}}(item) }\n    )\n  }\n}"
+      },
+      "flutter": {
+        "component": "NavigationBar",
+        "package": "material",
+        "template": "NavigationBar(\n  selectedIndex: {{selectedIndex}},\n  onDestinationSelected: (int index) { {{onDestinationSelected}} },\n  destinations: [\n    {{items.map(item => NavigationDestination(\n      icon: Icon({{item.icon}}),\n      label: '{{item.label}}',\n    ))}}\n  ],\n)"
+      },
+      "vue": {
+        "component": "v-bottom-navigation",
+        "package": "vuetify",
+        "template": "<v-bottom-navigation v-model='{{model}}'>\n  <v-btn v-for='item in {{items}}' :key='item.value' :value='item.value'>\n    <v-icon>{{item.icon}}</v-icon>\n    <span>{{item.label}}</span>\n  </v-btn>\n</v-bottom-navigation>"
+      }
+    },
+
+    "usageGuidelines": {
+      "when": [
+        "Primary navigation between 3-5 top-level destinations",
+        "Destinations need to be accessible from anywhere",
+        "On mobile or small screen layouts"
+      ],
+      "whenNot": [
+        "For more than 5 destinations (use drawer)",
+        "For secondary navigation (use tabs)",
+        "On large screens (consider side navigation)"
+      ],
+      "bestPractices": [
+        "Use 3-5 destinations for optimal usability",
+        "Provide clear, concise labels",
+        "Use meaningful icons",
+        "Highlight the active destination",
+        "Keep navigation persistent across screens"
+      ]
+    },
+
+    "relatedComponents": [
+      "NavigationDrawer",
+      "NavigationRail",
+      "Tabs"
+    ],
+
+    "references": {
+      "materialDesign": "https://m3.material.io/components/navigation-bar",
+      "figma": "https://www.figma.com/file/O9dL51Ri3LD8yURGPvtiuy"
+    }
+  }
+}

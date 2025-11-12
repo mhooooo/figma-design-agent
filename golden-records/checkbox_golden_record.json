@@ -1,0 +1,138 @@
+{
+  "knowledgeBase": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-11-12T06:30:00Z",
+    "source": {
+      "figmaFileId": "O9dL51Ri3LD8yURGPvtiuy",
+      "figmaFileName": "Material 3 Design Kit (Community)",
+      "figmaVersion": "2285238729357478546"
+    }
+  },
+  "component": {
+    "name": "Checkbox",
+    "category": "Selection",
+    "designSystem": "Material Design 3",
+    "status": "stable",
+    "description": "Checkboxes allow users to select one or more items from a set. Checkboxes can turn an option on or off.",
+
+    "specifications": {
+      "dimensions": {
+        "default": {
+          "width": "18px",
+          "height": "18px"
+        }
+      },
+      "shape": {
+        "cornerRadius": "2px",
+        "type": "rounded"
+      }
+    },
+
+    "variants": [
+      {
+        "name": "Default",
+        "type": "standard",
+        "description": "Standard checkbox",
+        "defaultState": true
+      }
+    ],
+
+    "designTokens": {
+      "colors": {
+        "checked": {
+          "background": {
+            "token": "M3/sys/light/primary",
+            "value": { "r": 0.40, "g": 0.31, "b": 0.64, "a": 1.0 },
+            "hex": "#6750A4"
+          },
+          "checkmark": {
+            "token": "M3/sys/light/on-primary",
+            "value": { "r": 1.0, "g": 1.0, "b": 1.0, "a": 1.0 },
+            "hex": "#FFFFFF"
+          }
+        },
+        "unchecked": {
+          "border": {
+            "token": "M3/sys/light/on-surface-variant",
+            "value": { "r": 0.29, "g": 0.26, "b": 0.31, "a": 1.0 },
+            "hex": "#49454F"
+          }
+        }
+      }
+    },
+
+    "accessibility": {
+      "role": "checkbox",
+      "ariaLabel": "Checkbox label",
+      "ariaChecked": "true, false, or mixed",
+      "keyboardNavigation": {
+        "focusable": true,
+        "spaceKey": true
+      },
+      "screenReaderSupport": {
+        "announceState": true
+      },
+      "contrastRequirements": {
+        "minimum": "3:1",
+        "standard": "WCAG AA"
+      }
+    },
+
+    "platformImplementations": {
+      "web": {
+        "element": "input",
+        "classes": ["mdc-checkbox", "m3-checkbox"],
+        "template": "<div className='mdc-checkbox'>\n  <input type='checkbox' className='mdc-checkbox__native-control' checked={{checked}} />\n  <div className='mdc-checkbox__background'>\n    <svg className='mdc-checkbox__checkmark' viewBox='0 0 24 24'>\n      <path className='mdc-checkbox__checkmark-path' fill='none' d='M1.73,12.91 8.1,19.28 22.79,4.59' />\n    </svg>\n  </div>\n</div>"
+      },
+      "react": {
+        "component": "Checkbox",
+        "package": "@mui/material",
+        "template": "<Checkbox\n  checked={{checked}}\n  onChange={{onChange}}\n  inputProps={{ 'aria-label': '{{ariaLabel}}' }}\n/>"
+      },
+      "android": {
+        "component": "Checkbox",
+        "package": "androidx.compose.material3",
+        "template": "Checkbox(\n  checked = {{checked}},\n  onCheckedChange = { {{onCheckedChange}} }\n)"
+      },
+      "flutter": {
+        "component": "Checkbox",
+        "package": "material",
+        "template": "Checkbox(\n  value: {{value}},\n  onChanged: (bool? value) { {{onChanged}} },\n)"
+      },
+      "vue": {
+        "component": "v-checkbox",
+        "package": "vuetify",
+        "template": "<v-checkbox\n  v-model='{{model}}'\n  :label='{{label}}'\n/>"
+      }
+    },
+
+    "usageGuidelines": {
+      "when": [
+        "Selecting multiple options from a list",
+        "Turning individual options on or off",
+        "Showing a sub-selection within a list"
+      ],
+      "whenNot": [
+        "For mutually exclusive options (use Radio buttons)",
+        "For instant state changes (consider Switch)"
+      ],
+      "bestPractices": [
+        "Use clear, concise labels",
+        "Group related checkboxes together",
+        "Provide a parent checkbox for 'select all' functionality",
+        "Make the entire label clickable, not just the checkbox"
+      ]
+    },
+
+    "relatedComponents": [
+      "RadioButton",
+      "Switch",
+      "List"
+    ],
+
+    "references": {
+      "materialDesign": "https://m3.material.io/components/checkbox",
+      "figma": "https://www.figma.com/file/O9dL51Ri3LD8yURGPvtiuy"
+    }
+  }
+}

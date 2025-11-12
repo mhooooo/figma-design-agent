@@ -1,0 +1,152 @@
+{
+  "knowledgeBase": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-11-12T06:30:00Z",
+    "source": {
+      "figmaFileId": "O9dL51Ri3LD8yURGPvtiuy",
+      "figmaFileName": "Material 3 Design Kit (Community)",
+      "figmaVersion": "2285238729357478546"
+    }
+  },
+  "component": {
+    "name": "Slider",
+    "category": "Input",
+    "designSystem": "Material Design 3",
+    "status": "stable",
+    "description": "Sliders allow users to make selections from a range of values.",
+
+    "specifications": {
+      "dimensions": {
+        "default": {
+          "trackHeight": "4px",
+          "thumbSize": "20px",
+          "minWidth": "200px"
+        }
+      },
+      "shape": {
+        "trackRadius": "2px",
+        "thumbRadius": "10px",
+        "type": "rounded"
+      }
+    },
+
+    "variants": [
+      {
+        "name": "Continuous",
+        "type": "continuous",
+        "description": "Slider for selecting from a continuous range",
+        "defaultState": true
+      },
+      {
+        "name": "Discrete",
+        "type": "discrete",
+        "description": "Slider with specific step values"
+      },
+      {
+        "name": "Range",
+        "type": "range",
+        "description": "Slider for selecting a range between two values"
+      }
+    ],
+
+    "designTokens": {
+      "colors": {
+        "active": {
+          "track": {
+            "token": "M3/sys/light/primary",
+            "value": { "r": 0.40, "g": 0.31, "b": 0.64, "a": 1.0 },
+            "hex": "#6750A4"
+          },
+          "thumb": {
+            "token": "M3/sys/light/primary",
+            "value": { "r": 0.40, "g": 0.31, "b": 0.64, "a": 1.0 },
+            "hex": "#6750A4"
+          }
+        },
+        "inactive": {
+          "track": {
+            "token": "M3/sys/light/surface-variant",
+            "value": { "r": 0.90, "g": 0.87, "b": 0.93, "a": 1.0 },
+            "hex": "#E6DFE9"
+          }
+        }
+      }
+    },
+
+    "accessibility": {
+      "role": "slider",
+      "ariaLabel": "Slider label",
+      "ariaValueMin": "Minimum value",
+      "ariaValueMax": "Maximum value",
+      "ariaValueNow": "Current value",
+      "keyboardNavigation": {
+        "focusable": true,
+        "arrowKeys": true,
+        "homeEndKeys": true
+      },
+      "screenReaderSupport": {
+        "announceValue": true
+      },
+      "contrastRequirements": {
+        "minimum": "3:1",
+        "standard": "WCAG AA"
+      }
+    },
+
+    "platformImplementations": {
+      "web": {
+        "element": "input",
+        "classes": ["mdc-slider", "m3-slider"],
+        "template": "<div className='mdc-slider'>\n  <input type='range' className='mdc-slider__input' min='{{min}}' max='{{max}}' value='{{value}}' step='{{step}}' />\n  <div className='mdc-slider__track'>\n    <div className='mdc-slider__track--active'></div>\n    <div className='mdc-slider__track--inactive'></div>\n  </div>\n  <div className='mdc-slider__thumb'></div>\n</div>"
+      },
+      "react": {
+        "component": "Slider",
+        "package": "@mui/material",
+        "template": "<Slider\n  value={{value}}\n  onChange={{onChange}}\n  min={{min}}\n  max={{max}}\n  step={{step}}\n  valueLabelDisplay='{{valueLabelDisplay}}'\n/>"
+      },
+      "android": {
+        "component": "Slider",
+        "package": "androidx.compose.material3",
+        "template": "Slider(\n  value = {{value}},\n  onValueChange = { {{onValueChange}} },\n  valueRange = {{min}}f..{{max}}f,\n  steps = {{steps}}\n)"
+      },
+      "flutter": {
+        "component": "Slider",
+        "package": "material",
+        "template": "Slider(\n  value: {{value}},\n  min: {{min}},\n  max: {{max}},\n  divisions: {{divisions}},\n  onChanged: (double value) { {{onChanged}} },\n)"
+      },
+      "vue": {
+        "component": "v-slider",
+        "package": "vuetify",
+        "template": "<v-slider\n  v-model='{{model}}'\n  :min='{{min}}'\n  :max='{{max}}'\n  :step='{{step}}'\n/>"
+      }
+    },
+
+    "usageGuidelines": {
+      "when": [
+        "Selecting from a range of values",
+        "Adjusting settings like volume or brightness",
+        "Filtering content by numerical ranges"
+      ],
+      "whenNot": [
+        "For precise numerical input (use TextField)",
+        "When discrete options are better (use Buttons or Select)"
+      ],
+      "bestPractices": [
+        "Provide visible value labels when precision matters",
+        "Use discrete sliders for specific step values",
+        "Show min/max labels to indicate range",
+        "Consider range sliders for min-max selections"
+      ]
+    },
+
+    "relatedComponents": [
+      "TextField",
+      "RangeSlider"
+    ],
+
+    "references": {
+      "materialDesign": "https://m3.material.io/components/sliders",
+      "figma": "https://www.figma.com/file/O9dL51Ri3LD8yURGPvtiuy"
+    }
+  }
+}

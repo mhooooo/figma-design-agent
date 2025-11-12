@@ -1,0 +1,161 @@
+{
+  "knowledgeBase": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-11-12T06:30:00Z",
+    "source": {
+      "figmaFileId": "O9dL51Ri3LD8yURGPvtiuy",
+      "figmaFileName": "Material 3 Design Kit (Community)",
+      "figmaVersion": "2285238729357478546"
+    }
+  },
+  "component": {
+    "name": "Tabs",
+    "category": "Navigation",
+    "designSystem": "Material Design 3",
+    "status": "stable",
+    "description": "Tabs organize content across different screens, data sets, and other interactions.",
+
+    "specifications": {
+      "dimensions": {
+        "default": {
+          "height": "48px",
+          "minTabWidth": "90px",
+          "maxTabWidth": "360px"
+        }
+      },
+      "shape": {
+        "indicatorHeight": "3px",
+        "type": "rectangular"
+      },
+      "typography": {
+        "label": {
+          "fontFamily": "Roboto",
+          "fontSize": "14px",
+          "fontWeight": 500,
+          "lineHeight": "20px",
+          "letterSpacing": "0.1px"
+        }
+      },
+      "spacing": {
+        "tabPadding": "0 16px",
+        "iconLabelGap": "8px"
+      }
+    },
+
+    "variants": [
+      {
+        "name": "Primary",
+        "type": "primary",
+        "description": "Standard primary tabs",
+        "defaultState": true
+      },
+      {
+        "name": "Secondary",
+        "type": "secondary",
+        "description": "Secondary tabs for nested navigation"
+      }
+    ],
+
+    "designTokens": {
+      "colors": {
+        "activeLabel": {
+          "token": "M3/sys/light/primary",
+          "value": { "r": 0.40, "g": 0.31, "b": 0.64, "a": 1.0 },
+          "hex": "#6750A4"
+        },
+        "inactiveLabel": {
+          "token": "M3/sys/light/on-surface-variant",
+          "value": { "r": 0.29, "g": 0.26, "b": 0.31, "a": 1.0 },
+          "hex": "#49454F"
+        },
+        "indicator": {
+          "token": "M3/sys/light/primary",
+          "value": { "r": 0.40, "g": 0.31, "b": 0.64, "a": 1.0 },
+          "hex": "#6750A4"
+        },
+        "divider": {
+          "token": "M3/sys/light/outline",
+          "value": { "r": 0.46, "g": 0.44, "b": 0.50, "a": 1.0 },
+          "hex": "#757075"
+        }
+      }
+    },
+
+    "accessibility": {
+      "role": "tablist",
+      "ariaLabel": "Content tabs",
+      "keyboardNavigation": {
+        "focusable": true,
+        "arrowKeys": true,
+        "homeEndKeys": true
+      },
+      "screenReaderSupport": {
+        "announceActive": true,
+        "announcePanel": true
+      },
+      "contrastRequirements": {
+        "minimum": "4.5:1",
+        "standard": "WCAG AA"
+      }
+    },
+
+    "platformImplementations": {
+      "web": {
+        "element": "div",
+        "classes": ["mdc-tab-bar", "m3-tab-bar"],
+        "template": "<div className='mdc-tab-bar' role='tablist'>\n  {{tabs.map((tab, index) => (\n    <button\n      className='mdc-tab {{tab.active ? \"mdc-tab--active\" : \"\"}}'\n      role='tab'\n      aria-selected={{tab.active}}\n      key={{index}}\n    >\n      {{tab.icon && <span className='mdc-tab__icon'>{{tab.icon}}</span>}}\n      <span className='mdc-tab__text-label'>{{tab.label}}</span>\n      <span className='mdc-tab-indicator'>\n        <span className='mdc-tab-indicator__content'></span>\n      </span>\n    </button>\n  ))}}\n</div>"
+      },
+      "react": {
+        "component": "Tabs",
+        "package": "@mui/material",
+        "template": "<Tabs value={{value}} onChange={{onChange}}>\n  {{tabs.map((tab, index) => (\n    <Tab\n      key={{index}}\n      label={{tab.label}}\n      icon={{tab.icon}}\n      value={{tab.value}}\n    />\n  ))}}\n</Tabs>"
+      },
+      "android": {
+        "component": "TabRow",
+        "package": "androidx.compose.material3",
+        "template": "TabRow(selectedTabIndex = {{selectedIndex}}) {\n  tabs.forEachIndexed { index, tab ->\n    Tab(\n      selected = selectedIndex == index,\n      onClick = { {{onTabClick}}(index) },\n      text = { Text({{tab.label}}) },\n      icon = {{tab.icon}}\n    )\n  }\n}"
+      },
+      "flutter": {
+        "component": "TabBar",
+        "package": "material",
+        "template": "TabBar(\n  controller: {{controller}},\n  tabs: [\n    {{tabs.map(tab => Tab(\n      text: '{{tab.label}}',\n      icon: Icon({{tab.icon}}),\n    ))}}\n  ],\n)"
+      },
+      "vue": {
+        "component": "v-tabs",
+        "package": "vuetify",
+        "template": "<v-tabs v-model='{{model}}'>\n  <v-tab v-for='tab in {{tabs}}' :key='tab.value' :value='tab.value'>\n    <v-icon v-if='tab.icon'>{{tab.icon}}</v-icon>\n    {{tab.label}}\n  </v-tab>\n</v-tabs>"
+      }
+    },
+
+    "usageGuidelines": {
+      "when": [
+        "Organizing content into distinct groups",
+        "Navigating between related views",
+        "Switching between different data sets"
+      ],
+      "whenNot": [
+        "For primary app navigation (use Navigation Bar)",
+        "For sequential steps (use Stepper)",
+        "When content groups are unrelated"
+      ],
+      "bestPractices": [
+        "Use 2-6 tabs for best usability",
+        "Keep tab labels short and clear",
+        "Highlight the active tab clearly",
+        "Make tabs scrollable if space is limited",
+        "Group related content logically"
+      ]
+    },
+
+    "relatedComponents": [
+      "NavigationBar",
+      "Stepper",
+      "SegmentedButton"
+    ],
+
+    "references": {
+      "materialDesign": "https://m3.material.io/components/tabs",
+      "figma": "https://www.figma.com/file/O9dL51Ri3LD8yURGPvtiuy"
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "knowledgeBase": {
+    "version": "1.0.0",
+    "lastUpdated": "2025-11-12T06:30:00Z",
+    "source": {
+      "figmaFileId": "O9dL51Ri3LD8yURGPvtiuy",
+      "figmaFileName": "Material 3 Design Kit (Community)",
+      "figmaVersion": "2285238729357478546"
+    }
+  },
+  "component": {
+    "name": "Snackbar",
+    "category": "Feedback",
+    "designSystem": "Material Design 3",
+    "status": "stable",
+    "description": "Snackbars provide brief messages about app processes at the bottom of the screen.",
+
+    "specifications": {
+      "dimensions": {
+        "mobile": {
+          "minWidth": "288px",
+          "maxWidth": "560px",
+          "height": "48px",
+          "padding": "14px 16px"
+        },
+        "desktop": {
+          "minWidth": "344px",
+          "maxWidth": "672px"
+        }
+      },
+      "shape": {
+        "cornerRadius": "4px",
+        "type": "rounded"
+      },
+      "typography": {
+        "fontFamily": "Roboto",
+        "fontSize": "14px",
+        "fontWeight": 400,
+        "lineHeight": "20px"
+      },
+      "elevation": {
+        "default": "6"
+      }
+    },
+
+    "variants": [
+      {
+        "name": "Default",
+        "type": "standard",
+        "description": "Standard snackbar with message",
+        "defaultState": true
+      },
+      {
+        "name": "Action",
+        "type": "action",
+        "description": "Snackbar with action button"
+      }
+    ],
+
+    "designTokens": {
+      "colors": {
+        "background": {
+          "token": "M3/sys/light/inverse-surface",
+          "value": { "r": 0.19, "g": 0.19, "b": 0.20, "a": 1.0 },
+          "hex": "#313033"
+        },
+        "text": {
+          "token": "M3/sys/light/inverse-on-surface",
+          "value": { "r": 0.95, "g": 0.94, "b": 0.96, "a": 1.0 },
+          "hex": "#F2F0F4"
+        },
+        "action": {
+          "token": "M3/sys/light/inverse-primary",
+          "value": { "r": 0.82, "g": 0.71, "b": 1.0, "a": 1.0 },
+          "hex": "#D0BCFF"
+        }
+      }
+    },
+
+    "accessibility": {
+      "role": "status",
+      "ariaLabel": "Notification message",
+      "ariaLive": "polite",
+      "keyboardNavigation": {
+        "escapeToClose": true
+      },
+      "screenReaderSupport": {
+        "announceMessage": true
+      },
+      "contrastRequirements": {
+        "minimum": "4.5:1",
+        "standard": "WCAG AA"
+      }
+    },
+
+    "platformImplementations": {
+      "web": {
+        "element": "div",
+        "classes": ["mdc-snackbar", "m3-snackbar"],
+        "template": "<div className='mdc-snackbar' role='status' aria-live='polite'>\n  <div className='mdc-snackbar__surface'>\n    <div className='mdc-snackbar__label'>{{message}}</div>\n    {{action && <div className='mdc-snackbar__actions'>\n      <button className='mdc-button'>{{action}}</button>\n    </div>}}\n  </div>\n</div>"
+      },
+      "react": {
+        "component": "Snackbar",
+        "package": "@mui/material",
+        "template": "<Snackbar\n  open={{open}}\n  autoHideDuration={{autoHideDuration}}\n  onClose={{onClose}}\n  message='{{message}}'\n  action={{action}}\n/>"
+      },
+      "android": {
+        "component": "Snackbar",
+        "package": "androidx.compose.material3",
+        "template": "Snackbar(\n  action = {{action}},\n  dismissAction = {{dismissAction}}\n) {\n  Text(\"{{message}}\")\n}"
+      },
+      "flutter": {
+        "component": "SnackBar",
+        "package": "material",
+        "template": "SnackBar(\n  content: Text('{{message}}'),\n  action: SnackBarAction(\n    label: '{{actionLabel}}',\n    onPressed: {{onPressed}},\n  ),\n)"
+      },
+      "vue": {
+        "component": "v-snackbar",
+        "package": "vuetify",
+        "template": "<v-snackbar\n  v-model='{{model}}'\n  :timeout='{{timeout}}'\n>\n  {{message}}\n  <template v-slot:actions>\n    <v-btn @click='{{onClick}}'>{{actionLabel}}</v-btn>\n  </template>\n</v-snackbar>"
+      }
+    },
+
+    "usageGuidelines": {
+      "when": [
+        "Providing lightweight feedback about an operation",
+        "Showing brief confirmations",
+        "Offering simple undo actions"
+      ],
+      "whenNot": [
+        "For critical errors (use Dialog)",
+        "For persistent notifications",
+        "When user action is required"
+      ],
+      "bestPractices": [
+        "Display for 4-10 seconds",
+        "Keep messages short and concise",
+        "Show one snackbar at a time",
+        "Place at the bottom of the screen",
+        "Use action buttons sparingly"
+      ]
+    },
+
+    "relatedComponents": [
+      "Dialog",
+      "Toast",
+      "Alert"
+    ],
+
+    "references": {
+      "materialDesign": "https://m3.material.io/components/snackbar",
+      "figma": "https://www.figma.com/file/O9dL51Ri3LD8yURGPvtiuy"
+    }
+  }
+}
