@@ -32,3 +32,6 @@ logs/
 # Temp files
 *.tmp
 .cache/
+
+# Large data files
+data/
